@@ -1,3 +1,43 @@
+## Classes
+
+<dl>
+<dt><a href="#NGIO">NGIO</a></dt>
+<dd><p>NGIO singleton wrapper for NewgroundsIO Library.</p>
+</dd>
+</dl>
+
+## Functions
+
+<dl>
+<dt><a href="#NGIO.">NGIO.()</a></dt>
+<dd><p>===================== Private Login/Preloader Methods ====================</p>
+</dd>
+<dt><a href="#NGIO.">NGIO.()</a></dt>
+<dd><p>=============================== Private Methods ==============================</p>
+</dd>
+</dl>
+
+## Typedefs
+
+<dl>
+<dt><a href="#unlockMedalCallback">unlockMedalCallback</a> : <code>function</code></dt>
+<dd></dd>
+<dt><a href="#postScoreCallback">postScoreCallback</a> : <code>function</code></dt>
+<dd></dd>
+<dt><a href="#getScoresCallback">getScoresCallback</a> : <code>function</code></dt>
+<dd></dd>
+<dt><a href="#getSaveSlotDataCallback">getSaveSlotDataCallback</a> : <code>function</code></dt>
+<dd></dd>
+<dt><a href="#setSaveSlotDataCallback">setSaveSlotDataCallback</a> : <code>function</code></dt>
+<dd></dd>
+<dt><a href="#logEventCallback">logEventCallback</a> : <code>function</code></dt>
+<dd></dd>
+<dt><a href="#getDateTimeCallback">getDateTimeCallback</a> : <code>function</code></dt>
+<dd></dd>
+<dt><a href="#getConnectionStatusCallback">getConnectionStatusCallback</a> : <code>function</code></dt>
+<dd></dd>
+</dl>
+
 <a name="NGIO"></a>
 
 ## NGIO
@@ -592,4 +632,94 @@ Whenever a new operation begins or ends, the current state will be passed to you
 | --- | --- | --- |
 | callback | [<code>getConnectionStatusCallback</code>](#getConnectionStatusCallback) | A function to be called when there's a change of status. Will match one of the STATUS_XXXX constants. |
 | thisArg | <code>object</code> | An optional object to use as 'this' in your callback function. |
+
+<a name="NGIO."></a>
+
+## NGIO.()
+===================== Private Login/Preloader Methods ====================
+
+**Kind**: global function  
+<a name="NGIO."></a>
+
+## NGIO.()
+=============================== Private Methods ==============================
+
+**Kind**: global function  
+<a name="unlockMedalCallback"></a>
+
+## unlockMedalCallback : <code>function</code>
+**Kind**: global typedef  
+
+| Param | Type |
+| --- | --- |
+| medal | <code>NewgroundsIO.objects.Medal</code> | 
+
+<a name="postScoreCallback"></a>
+
+## postScoreCallback : <code>function</code>
+**Kind**: global typedef  
+
+| Param | Type |
+| --- | --- |
+| scoreBoard | <code>NewgroundsIO.objects.ScoreBoard</code> | 
+| score | <code>NewgroundsIO.objects.Score</code> | 
+
+<a name="getScoresCallback"></a>
+
+## getScoresCallback : <code>function</code>
+**Kind**: global typedef  
+
+| Param | Type |
+| --- | --- |
+| scoreBoard | <code>NewgroundsIO.objects.ScoreBoard</code> | 
+| score | <code>NewgroundsIO.objects.Score</code> | 
+| period | <code>string</code> | 
+| tag | <code>string</code> | 
+| social | <code>boolean</code> | 
+
+<a name="getSaveSlotDataCallback"></a>
+
+## getSaveSlotDataCallback : <code>function</code>
+**Kind**: global typedef  
+
+| Param | Type |
+| --- | --- |
+| data | <code>string</code> | 
+
+<a name="setSaveSlotDataCallback"></a>
+
+## setSaveSlotDataCallback : <code>function</code>
+**Kind**: global typedef  
+
+| Param | Type |
+| --- | --- |
+| saveSlot | <code>NewgroundsIO.objects.SaveSlot</code> | 
+
+<a name="logEventCallback"></a>
+
+## logEventCallback : <code>function</code>
+**Kind**: global typedef  
+
+| Param | Type |
+| --- | --- |
+| eventName | <code>string</code> | 
+
+<a name="getDateTimeCallback"></a>
+
+## getDateTimeCallback : <code>function</code>
+**Kind**: global typedef  
+
+| Param | Type |
+| --- | --- |
+| dateime | <code>string</code> | 
+| timestamp | <code>number</code> | 
+
+<a name="getConnectionStatusCallback"></a>
+
+## getConnectionStatusCallback : <code>function</code>
+**Kind**: global typedef  
+
+| Param | Type |
+| --- | --- |
+| connectionStatus | <code>string</code> | 
 

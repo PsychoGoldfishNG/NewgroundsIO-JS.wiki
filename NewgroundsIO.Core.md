@@ -1,595 +1,173 @@
-<a name="NGIO"></a>
+<a name="Core"></a>
 
-## NGIO
-NGIO singleton wrapper for NewgroundsIO Library.
+## Core
+Class for communicating with the Newgrounds.io API
 
 **Kind**: global class  
 
-* [NGIO](#NGIO)
-    * _instance_
-        * [.ngioCore](#NGIO+ngioCore) : <code>NewgroundsIO.Core</code>
-    * _static_
-        * [.STATUS_INITIALIZED](#NGIO.STATUS_INITIALIZED) : <code>string</code>
-        * [.STATUS_CHECKING_LOCAL_VERSION](#NGIO.STATUS_CHECKING_LOCAL_VERSION) : <code>string</code>
-        * [.STATUS_LOCAL_VERSION_CHECKED](#NGIO.STATUS_LOCAL_VERSION_CHECKED) : <code>string</code>
-        * [.STATUS_PRELOADING_ITEMS](#NGIO.STATUS_PRELOADING_ITEMS) : <code>string</code>
-        * [.STATUS_ITEMS_PRELOADED](#NGIO.STATUS_ITEMS_PRELOADED) : <code>string</code>
-        * [.STATUS_READY](#NGIO.STATUS_READY) : <code>string</code>
-        * [.STATUS_SESSION_UNINITIALIZED](#NGIO.STATUS_SESSION_UNINITIALIZED) : <code>string</code>
-        * [.STATUS_WAITING_FOR_SERVER](#NGIO.STATUS_WAITING_FOR_SERVER) : <code>string</code>
-        * [.STATUS_LOGIN_REQUIRED](#NGIO.STATUS_LOGIN_REQUIRED) : <code>string</code>
-        * [.STATUS_WAITING_FOR_USER](#NGIO.STATUS_WAITING_FOR_USER) : <code>string</code>
-        * [.STATUS_LOGIN_CANCELLED](#NGIO.STATUS_LOGIN_CANCELLED) : <code>string</code>
-        * [.STATUS_LOGIN_SUCCESSFUL](#NGIO.STATUS_LOGIN_SUCCESSFUL) : <code>string</code>
-        * [.STATUS_LOGIN_FAILED](#NGIO.STATUS_LOGIN_FAILED) : <code>string</code>
-        * [.STATUS_USER_LOGGED_OUT](#NGIO.STATUS_USER_LOGGED_OUT) : <code>string</code>
-        * [.STATUS_SERVER_UNAVAILABLE](#NGIO.STATUS_SERVER_UNAVAILABLE) : <code>string</code>
-        * [.STATUS_EXCEEDED_MAX_ATTEMPTS](#NGIO.STATUS_EXCEEDED_MAX_ATTEMPTS) : <code>string</code>
-        * [.PERIOD_TODAY](#NGIO.PERIOD_TODAY) : <code>string</code>
-        * [.PERIOD_CURRENT_WEEK](#NGIO.PERIOD_CURRENT_WEEK) : <code>string</code>
-        * [.PERIOD_CURRENT_MONTH](#NGIO.PERIOD_CURRENT_MONTH) : <code>string</code>
-        * [.PERIOD_CURRENT_YEAR](#NGIO.PERIOD_CURRENT_YEAR) : <code>string</code>
-        * [.PERIOD_ALL_TIME](#NGIO.PERIOD_ALL_TIME) : <code>string</code>
-        * [.PERIODS](#NGIO.PERIODS) : <code>Array.&lt;string&gt;</code>
-        * [.medals](#NGIO.medals) : <code>Array.&lt;NewgroundsIO.objects.Medal&gt;</code>
-        * [.scoreBoards](#NGIO.scoreBoards) : <code>Array.&lt;NewgroundsIO.objects.ScoreBoard&gt;</code>
-        * [.saveSlots](#NGIO.saveSlots) : <code>Array.&lt;NewgroundsIO.objects.SaveSlot&gt;</code>
-        * [.lastExecution](#NGIO.lastExecution) : <code>Date</code>
-        * [.lastConnectionStatus](#NGIO.lastConnectionStatus) : <code>string</code>
-        * [.sessionError](#NGIO.sessionError) : <code>NewgroundsIO.objects.Error</code>
-        * [.legalHost](#NGIO.legalHost) : <code>boolean</code>
-        * [.isDeprecated](#NGIO.isDeprecated) : <code>boolean</code>
-        * [.newestVersion](#NGIO.newestVersion) : <code>boolean</code>
-        * [.loginPageOpen](#NGIO.loginPageOpen) : <code>boolean</code>
-        * [.gatewayVersion](#NGIO.gatewayVersion) : <code>string</code>
-        * [.lastMedalUnlocked](#NGIO.lastMedalUnlocked) : <code>NewgroundsIO.objects.Medal</code>
-        * [.lastBoardPosted](#NGIO.lastBoardPosted) : <code>NewgroundsIO.objects.ScoreBoard</code>
-        * [.lastScorePosted](#NGIO.lastScorePosted) : <code>NewgroundsIO.objects.Score</code>
-        * [.lastGetScoresResult](#NGIO.lastGetScoresResult) : <code>NewgroundsIO.results.ScoreBoard.getScores</code>
-        * [.lastSaveSlotLoaded](#NGIO.lastSaveSlotLoaded) : <code>NewgroundsIO.objects.SaveSlot</code>
-        * [.lastSaveSlotSaved](#NGIO.lastSaveSlotSaved) : <code>NewgroundsIO.objects.SaveSlot</code>
-        * [.lastDateTime](#NGIO.lastDateTime) : <code>string</code>
-        * [.lastLoggedEvent](#NGIO.lastLoggedEvent) : <code>string</code>
-        * [.lastTimeStamp](#NGIO.lastTimeStamp) : <code>number</code>
-        * [.lastPingSuccess](#NGIO.lastPingSuccess) : <code>boolean</code>
-        * [.isInitialized](#NGIO.isInitialized) : <code>boolean</code>
-        * [.session](#NGIO.session) : <code>NewgroundsIO.objects.Session</code>
-        * [.user](#NGIO.user) : <code>NewgroundsIO.objects.User</code>
-        * [.hasSession](#NGIO.hasSession) : <code>boolean</code>
-        * [.hasUser](#NGIO.hasUser) : <code>boolean</code>
-        * [.isReady](#NGIO.isReady) : <code>boolean</code>
-        * [.version](#NGIO.version) : <code>string</code>
-        * [.debugMode](#NGIO.debugMode) : <code>boolean</code>
-        * [.init(appID, aesKey, options)](#NGIO.init)
-        * [.skipLogin()](#NGIO.skipLogin)
-        * [.openLoginPage()](#NGIO.openLoginPage)
-        * [.cancelLogin()](#NGIO.cancelLogin)
-        * [.logOut()](#NGIO.logOut)
-        * [.loadAuthorUrl()](#NGIO.loadAuthorUrl)
-        * [.loadOfficialUrl()](#NGIO.loadOfficialUrl)
-        * [.loadMoreGames()](#NGIO.loadMoreGames)
-        * [.loadNewgrounds()](#NGIO.loadNewgrounds)
-        * [.loadReferral(referralName)](#NGIO.loadReferral)
-        * [.getMedal(medalID)](#NGIO.getMedal)
-        * [.unlockMedal(medalID, callback, thisArg)](#NGIO.unlockMedal)
-        * [.getScoreBoard(scoreBoardID)](#NGIO.getScoreBoard)
-        * [.postScore(boardID, value, tag, callback, thisArg)](#NGIO.postScore)
-        * [.getScores(boardID, period, tag, social, callback, thisArg)](#NGIO.getScores)
-        * [.getSaveSlot(saveSlotID)](#NGIO.getSaveSlot)
-        * [.getTotalSaveSlots()](#NGIO.getTotalSaveSlots)
-        * [.getSaveSlotData(slotID, callback, thisArg)](#NGIO.getSaveSlotData)
-        * [.setSaveSlotData(slotID, data, callback, thisArg)](#NGIO.setSaveSlotData)
-        * [.logEvent(eventName, callback, thisArg)](#NGIO.logEvent)
-        * [.getDateTime(callback, thisArg)](#NGIO.getDateTime)
-        * [.keepSessionAlive()](#NGIO.keepSessionAlive)
-        * [.getConnectionStatus(callback, thisArg)](#NGIO.getConnectionStatus)
+* [Core](#Core)
+    * [new Core(appID, aesKey)](#new_Core_new)
+    * [.GATEWAY_URI](#Core+GATEWAY_URI)
+    * [.debug](#Core+debug) : <code>boolean</code>
+    * [.appID](#Core+appID) : <code>string</code>
+    * [.componentQueue](#Core+componentQueue) : <code>array</code>
+    * [.hasQueue](#Core+hasQueue) : <code>boolean</code>
+    * [.host](#Core+host) : <code>boolean</code>
+    * [.session](#Core+session) : <code>NewgroundsIO.objects.Session</code>
+    * [.user](#Core+user) : <code>NewgroundsIO.objects.User</code>
+    * [.uriParams](#Core+uriParams) : <code>object</code>
+    * [.getUriParam(param, defaultValue)](#Core+getUriParam) ⇒ <code>string</code>
+    * [.encrypt(jsonString)](#Core+encrypt) ⇒ <code>string</code>
+    * [.queueComponent(component)](#Core+queueComponent)
+    * [.executeQueue(callback, thisArg)](#Core+executeQueue)
+    * [.executeComponent(component, callback, thisArg)](#Core+executeComponent)
+    * [.loadComponent(component)](#Core+loadComponent)
+    * [.onServerResponse(response)](#Core+onServerResponse)
+
+<a name="new_Core_new"></a>
+
+### new Core(appID, aesKey)
+Create a Core.
 
-<a name="NGIO+ngioCore"></a>
-
-### ngiO.ngioCore : <code>NewgroundsIO.Core</code>
-A reference to the NewgroundsIO.Core instance created in Init().
-
-**Kind**: instance property of [<code>NGIO</code>](#NGIO)  
-<a name="NGIO.STATUS_INITIALIZED"></a>
-
-### NGIO.STATUS\_INITIALIZED : <code>string</code>
-**Kind**: static property of [<code>NGIO</code>](#NGIO)  
-<a name="NGIO.STATUS_CHECKING_LOCAL_VERSION"></a>
-
-### NGIO.STATUS\_CHECKING\_LOCAL\_VERSION : <code>string</code>
-**Kind**: static property of [<code>NGIO</code>](#NGIO)  
-<a name="NGIO.STATUS_LOCAL_VERSION_CHECKED"></a>
-
-### NGIO.STATUS\_LOCAL\_VERSION\_CHECKED : <code>string</code>
-**Kind**: static property of [<code>NGIO</code>](#NGIO)  
-<a name="NGIO.STATUS_PRELOADING_ITEMS"></a>
-
-### NGIO.STATUS\_PRELOADING\_ITEMS : <code>string</code>
-**Kind**: static property of [<code>NGIO</code>](#NGIO)  
-<a name="NGIO.STATUS_ITEMS_PRELOADED"></a>
-
-### NGIO.STATUS\_ITEMS\_PRELOADED : <code>string</code>
-**Kind**: static property of [<code>NGIO</code>](#NGIO)  
-<a name="NGIO.STATUS_READY"></a>
-
-### NGIO.STATUS\_READY : <code>string</code>
-**Kind**: static property of [<code>NGIO</code>](#NGIO)  
-<a name="NGIO.STATUS_SESSION_UNINITIALIZED"></a>
-
-### NGIO.STATUS\_SESSION\_UNINITIALIZED : <code>string</code>
-**Kind**: static property of [<code>NGIO</code>](#NGIO)  
-<a name="NGIO.STATUS_WAITING_FOR_SERVER"></a>
-
-### NGIO.STATUS\_WAITING\_FOR\_SERVER : <code>string</code>
-**Kind**: static property of [<code>NGIO</code>](#NGIO)  
-<a name="NGIO.STATUS_LOGIN_REQUIRED"></a>
-
-### NGIO.STATUS\_LOGIN\_REQUIRED : <code>string</code>
-**Kind**: static property of [<code>NGIO</code>](#NGIO)  
-<a name="NGIO.STATUS_WAITING_FOR_USER"></a>
-
-### NGIO.STATUS\_WAITING\_FOR\_USER : <code>string</code>
-**Kind**: static property of [<code>NGIO</code>](#NGIO)  
-<a name="NGIO.STATUS_LOGIN_CANCELLED"></a>
-
-### NGIO.STATUS\_LOGIN\_CANCELLED : <code>string</code>
-**Kind**: static property of [<code>NGIO</code>](#NGIO)  
-<a name="NGIO.STATUS_LOGIN_SUCCESSFUL"></a>
-
-### NGIO.STATUS\_LOGIN\_SUCCESSFUL : <code>string</code>
-**Kind**: static property of [<code>NGIO</code>](#NGIO)  
-<a name="NGIO.STATUS_LOGIN_FAILED"></a>
-
-### NGIO.STATUS\_LOGIN\_FAILED : <code>string</code>
-**Kind**: static property of [<code>NGIO</code>](#NGIO)  
-<a name="NGIO.STATUS_USER_LOGGED_OUT"></a>
-
-### NGIO.STATUS\_USER\_LOGGED\_OUT : <code>string</code>
-**Kind**: static property of [<code>NGIO</code>](#NGIO)  
-<a name="NGIO.STATUS_SERVER_UNAVAILABLE"></a>
-
-### NGIO.STATUS\_SERVER\_UNAVAILABLE : <code>string</code>
-**Kind**: static property of [<code>NGIO</code>](#NGIO)  
-<a name="NGIO.STATUS_EXCEEDED_MAX_ATTEMPTS"></a>
-
-### NGIO.STATUS\_EXCEEDED\_MAX\_ATTEMPTS : <code>string</code>
-**Kind**: static property of [<code>NGIO</code>](#NGIO)  
-<a name="NGIO.PERIOD_TODAY"></a>
-
-### NGIO.PERIOD\_TODAY : <code>string</code>
-**Kind**: static property of [<code>NGIO</code>](#NGIO)  
-<a name="NGIO.PERIOD_CURRENT_WEEK"></a>
-
-### NGIO.PERIOD\_CURRENT\_WEEK : <code>string</code>
-**Kind**: static property of [<code>NGIO</code>](#NGIO)  
-<a name="NGIO.PERIOD_CURRENT_MONTH"></a>
-
-### NGIO.PERIOD\_CURRENT\_MONTH : <code>string</code>
-**Kind**: static property of [<code>NGIO</code>](#NGIO)  
-<a name="NGIO.PERIOD_CURRENT_YEAR"></a>
-
-### NGIO.PERIOD\_CURRENT\_YEAR : <code>string</code>
-**Kind**: static property of [<code>NGIO</code>](#NGIO)  
-<a name="NGIO.PERIOD_ALL_TIME"></a>
-
-### NGIO.PERIOD\_ALL\_TIME : <code>string</code>
-**Kind**: static property of [<code>NGIO</code>](#NGIO)  
-<a name="NGIO.PERIODS"></a>
-
-### NGIO.PERIODS : <code>Array.&lt;string&gt;</code>
-**Kind**: static property of [<code>NGIO</code>](#NGIO)  
-<a name="NGIO.medals"></a>
-
-### NGIO.medals : <code>Array.&lt;NewgroundsIO.objects.Medal&gt;</code>
-An array of preloaded medals
-
-**Kind**: static property of [<code>NGIO</code>](#NGIO)  
-<a name="NGIO.scoreBoards"></a>
-
-### NGIO.scoreBoards : <code>Array.&lt;NewgroundsIO.objects.ScoreBoard&gt;</code>
-An array of preloaded scoreBoards
-
-**Kind**: static property of [<code>NGIO</code>](#NGIO)  
-<a name="NGIO.saveSlots"></a>
-
-### NGIO.saveSlots : <code>Array.&lt;NewgroundsIO.objects.SaveSlot&gt;</code>
-An array of preloaded saveSlots
-
-**Kind**: static property of [<code>NGIO</code>](#NGIO)  
-<a name="NGIO.lastExecution"></a>
-
-### NGIO.lastExecution : <code>Date</code>
-The last time a component or queue was executed
-
-**Kind**: static property of [<code>NGIO</code>](#NGIO)  
-<a name="NGIO.lastConnectionStatus"></a>
-
-### NGIO.lastConnectionStatus : <code>string</code>
-Contains the last connection status. Value will be one of the STATUS_XXXXX constants.
-
-**Kind**: static property of [<code>NGIO</code>](#NGIO)  
-<a name="NGIO.sessionError"></a>
-
-### NGIO.sessionError : <code>NewgroundsIO.objects.Error</code>
-Will be null unless there was an error in our session.
-
-**Kind**: static property of [<code>NGIO</code>](#NGIO)  
-<a name="NGIO.legalHost"></a>
-
-### NGIO.legalHost : <code>boolean</code>
-Will be set to false if the local copy of the game is being hosted illegally.
-
-**Kind**: static property of [<code>NGIO</code>](#NGIO)  
-<a name="NGIO.isDeprecated"></a>
-
-### NGIO.isDeprecated : <code>boolean</code>
-Will be set to true if this is an out-of-date copy of the game.
-
-**Kind**: static property of [<code>NGIO</code>](#NGIO)  
-<a name="NGIO.newestVersion"></a>
-
-### NGIO.newestVersion : <code>boolean</code>
-This is the version number(string) of the newest available copy of the game.
-
-**Kind**: static property of [<code>NGIO</code>](#NGIO)  
-<a name="NGIO.loginPageOpen"></a>
-
-### NGIO.loginPageOpen : <code>boolean</code>
-Will be true if the user opened the login page via OpenLoginPage().
-
-**Kind**: static property of [<code>NGIO</code>](#NGIO)  
-<a name="NGIO.gatewayVersion"></a>
-
-### NGIO.gatewayVersion : <code>string</code>
-The current version of the Newgrounds.io gateway.
-
-**Kind**: static property of [<code>NGIO</code>](#NGIO)  
-<a name="NGIO.lastMedalUnlocked"></a>
-
-### NGIO.lastMedalUnlocked : <code>NewgroundsIO.objects.Medal</code>
-Stores the last medal that was unlocked.
-
-**Kind**: static property of [<code>NGIO</code>](#NGIO)  
-<a name="NGIO.lastBoardPosted"></a>
-
-### NGIO.lastBoardPosted : <code>NewgroundsIO.objects.ScoreBoard</code>
-Stores the last scoreboard that was posted to.
-
-**Kind**: static property of [<code>NGIO</code>](#NGIO)  
-<a name="NGIO.lastScorePosted"></a>
-
-### NGIO.lastScorePosted : <code>NewgroundsIO.objects.Score</code>
-Stores the last score that was posted to.
-
-**Kind**: static property of [<code>NGIO</code>](#NGIO)  
-<a name="NGIO.lastGetScoresResult"></a>
-
-### NGIO.lastGetScoresResult : <code>NewgroundsIO.results.ScoreBoard.getScores</code>
-Stores the last scores that were loaded.
-
-**Kind**: static property of [<code>NGIO</code>](#NGIO)  
-<a name="NGIO.lastSaveSlotLoaded"></a>
-
-### NGIO.lastSaveSlotLoaded : <code>NewgroundsIO.objects.SaveSlot</code>
-Stores the last saveSlot that had data loaded.
-
-**Kind**: static property of [<code>NGIO</code>](#NGIO)  
-<a name="NGIO.lastSaveSlotSaved"></a>
-
-### NGIO.lastSaveSlotSaved : <code>NewgroundsIO.objects.SaveSlot</code>
-Stores the last saveSlot that had data saved.
-
-**Kind**: static property of [<code>NGIO</code>](#NGIO)  
-<a name="NGIO.lastDateTime"></a>
-
-### NGIO.lastDateTime : <code>string</code>
-Stores the last DateTime that was loaded from the API.
-
-**Kind**: static property of [<code>NGIO</code>](#NGIO)  
-<a name="NGIO.lastLoggedEvent"></a>
-
-### NGIO.lastLoggedEvent : <code>string</code>
-Stores the last event that was logged.
-
-**Kind**: static property of [<code>NGIO</code>](#NGIO)  
-<a name="NGIO.lastTimeStamp"></a>
-
-### NGIO.lastTimeStamp : <code>number</code>
-Stores the last unix timestamp that was loaded API.
-
-**Kind**: static property of [<code>NGIO</code>](#NGIO)  
-<a name="NGIO.lastPingSuccess"></a>
-
-### NGIO.lastPingSuccess : <code>boolean</code>
-Stores wether the last server ping succeeded.
-
-**Kind**: static property of [<code>NGIO</code>](#NGIO)  
-<a name="NGIO.isInitialized"></a>
-
-### NGIO.isInitialized : <code>boolean</code>
-Will be true if we've called Init().
-
-**Kind**: static property of [<code>NGIO</code>](#NGIO)  
-<a name="NGIO.session"></a>
-
-### NGIO.session : <code>NewgroundsIO.objects.Session</code>
-Contains all information about the current user session.
-
-**Kind**: static property of [<code>NGIO</code>](#NGIO)  
-<a name="NGIO.user"></a>
-
-### NGIO.user : <code>NewgroundsIO.objects.User</code>
-Contains user information if the user is logged in. Otherwise null.
-
-**Kind**: static property of [<code>NGIO</code>](#NGIO)  
-<a name="NGIO.hasSession"></a>
-
-### NGIO.hasSession : <code>boolean</code>
-Returns true if we currently have a valid session ID.
-
-**Kind**: static property of [<code>NGIO</code>](#NGIO)  
-<a name="NGIO.hasUser"></a>
-
-### NGIO.hasUser : <code>boolean</code>
-Returns true if we currently have a valid session ID.
-
-**Kind**: static property of [<code>NGIO</code>](#NGIO)  
-<a name="NGIO.isReady"></a>
-
-### NGIO.isReady : <code>boolean</code>
-Will be true if we've finished logging in and preloading data.
-
-**Kind**: static property of [<code>NGIO</code>](#NGIO)  
-<a name="NGIO.version"></a>
-
-### NGIO.version : <code>string</code>
-The version number passed in Init()'s options
-
-**Kind**: static property of [<code>NGIO</code>](#NGIO)  
-<a name="NGIO.debugMode"></a>
-
-### NGIO.debugMode : <code>boolean</code>
-Will be tue if using debugMode via Init()
-
-**Kind**: static property of [<code>NGIO</code>](#NGIO)  
-<a name="NGIO.init"></a>
-
-### NGIO.init(appID, aesKey, options)
-Initializes the NGIO wrapper. You must call this BEFORE using any other methods!
-
-**Kind**: static method of [<code>NGIO</code>](#NGIO)  
 
 | Param | Type | Description |
 | --- | --- | --- |
-| appID | <code>string</code> | The App ID from your Newgrounds Project's "API Tools" page. |
-| aesKey | <code>string</code> | The AES-128 encryption key from your Newgrounds Project's "API Tools" page. |
-| options | <code>object</code> | An object of options to set up the API wrapper. |
-| options.debugMode | <code>boolean</code> | Set to true to run in debug mode. |
-| options.version | <code>string</code> | A string in "X.X.X" format indicating the current version of this game. |
-| options.checkHostLicense | <code>boolean</code> | Set to true to check if the site hosting your game has been blocked. |
-| options.preloadMedals | <code>boolean</code> | Set to true to preload medals (will show if the player has any unlocked, and get their current medal score). |
-| options.preloadeScoreBoards | <code>boolean</code> | Set to true to preload Score Board information. |
-| options.preloadeSaveSlots | <code>boolean</code> | Set to true to preload Save Slot information. |
-| options.autoLogNewView | <code>boolean</code> | Set to true to automatcally log a new view to your stats. |
+| appID | <code>string</code> | The app id from your newgrounds project 'API Tools' page |
+| aesKey | <code>string</code> | The AES-128 emcryption key from your newgrounds project 'API Tools' page |
 
-<a name="NGIO.skipLogin"></a>
+<a name="Core+GATEWAY_URI"></a>
 
-### NGIO.skipLogin()
-Call this if you want to skip logging the user in.
+### core.GATEWAY\_URI
+The URI to v3 of the Newgrounds.io gateway.
 
-**Kind**: static method of [<code>NGIO</code>](#NGIO)  
-<a name="NGIO.openLoginPage"></a>
+**Kind**: instance property of [<code>Core</code>](#Core)  
+<a name="Core+debug"></a>
 
-### NGIO.openLoginPage()
-Opens the Newgrounds login page in a new browser tab.
+### core.debug : <code>boolean</code>
+Set to true to enable debug mode.
 
-**Kind**: static method of [<code>NGIO</code>](#NGIO)  
-<a name="NGIO.cancelLogin"></a>
+**Kind**: instance property of [<code>Core</code>](#Core)  
+<a name="Core+appID"></a>
 
-### NGIO.cancelLogin()
-If the user opened the NG login page, you can call this to cancel the login attempt.
+### core.appID : <code>string</code>
+The App ID from your App Settings page.
 
-**Kind**: static method of [<code>NGIO</code>](#NGIO)  
-<a name="NGIO.logOut"></a>
+**Kind**: instance property of [<code>Core</code>](#Core)  
+<a name="Core+componentQueue"></a>
 
-### NGIO.logOut()
-Logs the current use out of the game (locally and on the server) and resets the connection status.
+### core.componentQueue : <code>array</code>
+An array of pending components to be called via executeQueue.
 
-**Kind**: static method of [<code>NGIO</code>](#NGIO)  
-<a name="NGIO.loadAuthorUrl"></a>
+**Kind**: instance property of [<code>Core</code>](#Core)  
+<a name="Core+hasQueue"></a>
 
-### NGIO.loadAuthorUrl()
-Loads "Your Website URL", as defined on your App Settings page, in a new browser tab.
+### core.hasQueue : <code>boolean</code>
+Returns true if any components are in the execute queue.
 
-**Kind**: static method of [<code>NGIO</code>](#NGIO)  
-<a name="NGIO.loadOfficialUrl"></a>
+**Kind**: instance property of [<code>Core</code>](#Core)  
+<a name="Core+host"></a>
 
-### NGIO.loadOfficialUrl()
-Loads our "Official Version URL", as defined on your App Settings page, in a new browser tab.
+### core.host : <code>boolean</code>
+Returns the host domain in web builds.
 
-**Kind**: static method of [<code>NGIO</code>](#NGIO)  
-<a name="NGIO.loadMoreGames"></a>
+**Kind**: instance property of [<code>Core</code>](#Core)  
+<a name="Core+session"></a>
 
-### NGIO.loadMoreGames()
-Loads the Games page on Newgrounds in a new browser tab.
+### core.session : <code>NewgroundsIO.objects.Session</code>
+The user session object.
 
-**Kind**: static method of [<code>NGIO</code>](#NGIO)  
-<a name="NGIO.loadNewgrounds"></a>
+**Kind**: instance property of [<code>Core</code>](#Core)  
+<a name="Core+user"></a>
 
-### NGIO.loadNewgrounds()
-Loads the Newgrounds frontpage in a new browser tab.
+### core.user : <code>NewgroundsIO.objects.User</code>
+The active user object.
 
-**Kind**: static method of [<code>NGIO</code>](#NGIO)  
-<a name="NGIO.loadReferral"></a>
+**Kind**: instance property of [<code>Core</code>](#Core)  
+<a name="Core+uriParams"></a>
 
-### NGIO.loadReferral(referralName)
-Loads the Newgrounds frontpage in a new browser tab.
+### core.uriParams : <code>object</code>
+An index of any parameters set in the current URL's query string.
 
-**Kind**: static method of [<code>NGIO</code>](#NGIO)  
+**Kind**: instance property of [<code>Core</code>](#Core)  
+<a name="Core+getUriParam"></a>
+
+### core.getUriParam(param, defaultValue) ⇒ <code>string</code>
+Gets a query parameter value from the URI hosting this game.
+
+**Kind**: instance method of [<code>Core</code>](#Core)  
 
 | Param | Type | Description |
 | --- | --- | --- |
-| referralName | <code>string</code> | The name of your custom referral. |
+| param | <code>string</code> | The parameter you want to get a value for. |
+| defaultValue | <code>string</code> | A value to use if the param isn't set. |
 
-<a name="NGIO.getMedal"></a>
+<a name="Core+encrypt"></a>
 
-### NGIO.getMedal(medalID)
-Gets a preloaded Medal object.
+### core.encrypt(jsonString) ⇒ <code>string</code>
+Encrypts a JSON-encoded string and encodes it to a base64 string.
 
-**Kind**: static method of [<code>NGIO</code>](#NGIO)  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| medalID | <code>number</code> | The ID of the medal |
-
-<a name="NGIO.unlockMedal"></a>
-
-### NGIO.unlockMedal(medalID, callback, thisArg)
-Attempts to unlock a medal and returns the medal to an optional callback function when complete.
-
-**Kind**: static method of [<code>NGIO</code>](#NGIO)  
+**Kind**: instance method of [<code>Core</code>](#Core)  
 
 | Param | Type | Description |
 | --- | --- | --- |
-| medalID | <code>number</code> | The id of the medal you are unlocking. |
-| callback | [<code>unlockMedalCallback</code>](#unlockMedalCallback) | A function to run when the medal has unlocked. |
+| jsonString | <code>string</code> | The encoded JSON string to encrypt. |
+
+<a name="Core+queueComponent"></a>
+
+### core.queueComponent(component)
+Adds a component to the Queue. Queued components are executed in a single call via executeQueue.
+
+**Kind**: instance method of [<code>Core</code>](#Core)  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| component | <code>NewgroundsIO.BaseComponent</code> | Any NewgroundsIO.components.XXXXX object |
+
+<a name="Core+executeQueue"></a>
+
+### core.executeQueue(callback, thisArg)
+Executes any components in the queue.
+
+**Kind**: instance method of [<code>Core</code>](#Core)  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| callback | <code>function</code> | A function to fire when the queue has finished executing on the server. |
 | thisArg | <code>object</code> | An optional object to use as 'this' in your callback function. |
 
-<a name="NGIO.getScoreBoard"></a>
+<a name="Core+executeComponent"></a>
 
-### NGIO.getScoreBoard(scoreBoardID)
-Gets a preloaded ScoreBoard object.
+### core.executeComponent(component, callback, thisArg)
+Executes any components in the queue.
 
-**Kind**: static method of [<code>NGIO</code>](#NGIO)  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| scoreBoardID | <code>number</code> | The ID of the score board |
-
-<a name="NGIO.postScore"></a>
-
-### NGIO.postScore(boardID, value, tag, callback, thisArg)
-Posts a score and returns the score and scoreboard to an optional callback function when complete.
-
-**Kind**: static method of [<code>NGIO</code>](#NGIO)  
+**Kind**: instance method of [<code>Core</code>](#Core)  
 
 | Param | Type | Description |
 | --- | --- | --- |
-| boardID | <code>number</code> | The id of the scoreboard you are posting to. |
-| value | <code>number</code> | The integer value of your score. |
-| tag | <code>string</code> | An optional tag to attach to the score (use null for no tag). |
-| callback | [<code>postScoreCallback</code>](#postScoreCallback) | A function to run when the score has posted. |
+| component | <code>NewgroundsIO.BaseComponent</code> | Any NewgroundsIO.components.XXXXX object |
+| callback | <code>function</code> | A function to fire when the queue has finished executing on the server. |
 | thisArg | <code>object</code> | An optional object to use as 'this' in your callback function. |
 
-<a name="NGIO.getScores"></a>
+<a name="Core+loadComponent"></a>
 
-### NGIO.getScores(boardID, period, tag, social, callback, thisArg)
-Gets the best scores for a board and returns the board, score list, period, tag and social bool to an optional callback.
+### core.loadComponent(component)
+Executes a component in a new browser tab. Intended for redirects, such as
+those used in Loader components.
 
-**Kind**: static method of [<code>NGIO</code>](#NGIO)  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| boardID | <code>number</code> | The id of the scoreboard you loading from. |
-| period | <code>string</code> | The time period to get scores from. Will match one of the PERIOD_XXXX constants. |
-| tag | <code>string</code> | An optional tag to filter results by (use null for no tag). |
-| social | <code>boolean</code> | Set to true to only get scores from the user's friends. |
-| callback | [<code>getScoresCallback</code>](#getScoresCallback) | A function to run when the scores have been loaded. |
-| thisArg | <code>object</code> | An optional object to use as 'this' in your callback function. |
-
-<a name="NGIO.getSaveSlot"></a>
-
-### NGIO.getSaveSlot(saveSlotID)
-Gets a preloaded SaveSlot object. (Use getSaveSlotData to get actual save file)
-
-**Kind**: static method of [<code>NGIO</code>](#NGIO)  
+**Kind**: instance method of [<code>Core</code>](#Core)  
 
 | Param | Type | Description |
 | --- | --- | --- |
-| saveSlotID | <code>number</code> | The desired slot number |
+| component | <code>NewgroundsIO.BaseComponent</code> | Any NewgroundsIO.components.XXXXX object |
 
-<a name="NGIO.getTotalSaveSlots"></a>
+<a name="Core+onServerResponse"></a>
 
-### NGIO.getTotalSaveSlots()
-Gets the number of non-empty save slots.
+### core.onServerResponse(response)
+Override this if you need to catch responses before they are dispatched to a callback.
 
-**Kind**: static method of [<code>NGIO</code>](#NGIO)  
-<a name="NGIO.getSaveSlotData"></a>
+**Kind**: instance method of [<code>Core</code>](#Core)  
 
-### NGIO.getSaveSlotData(slotID, callback, thisArg)
-Loads the actual save file from a save slot, and passes the string result to a callback function.
-
-**Kind**: static method of [<code>NGIO</code>](#NGIO)  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| slotID | <code>number</code> | The slot number to load from |
-| callback | [<code>getSaveSlotDataCallback</code>](#getSaveSlotDataCallback) | A function to run when the file has been loaded |
-| thisArg | <code>object</code> | An optional object to use as 'this' in your callback function. |
-
-<a name="NGIO.setSaveSlotData"></a>
-
-### NGIO.setSaveSlotData(slotID, data, callback, thisArg)
-Loads the actual save file from a save slot and returns the save slot to an optional callback function when complete.
-
-**Kind**: static method of [<code>NGIO</code>](#NGIO)  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| slotID | <code>number</code> | The slot number to save to. |
-| data | <code>string</code> | The (serialized) data you want to save. |
-| callback | [<code>setSaveSlotDataCallback</code>](#setSaveSlotDataCallback) | An optional function to run when the file finished saving. |
-| thisArg | <code>object</code> | An optional object to use as 'this' in your callback function. |
-
-<a name="NGIO.logEvent"></a>
-
-### NGIO.logEvent(eventName, callback, thisArg)
-Logs a custom event and returns the eventName to an optional callback function when complete.
-
-**Kind**: static method of [<code>NGIO</code>](#NGIO)  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| eventName | <code>string</code> | The name of the event to log. |
-| callback | [<code>logEventCallback</code>](#logEventCallback) | A function to run when the event has logged. |
-| thisArg | <code>object</code> | An optional object to use as 'this' in your callback function. |
-
-<a name="NGIO.getDateTime"></a>
-
-### NGIO.getDateTime(callback, thisArg)
-Loads the current DateTime from the server and returns it to an optional callback function.
-
-**Kind**: static method of [<code>NGIO</code>](#NGIO)  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| callback | [<code>getDateTimeCallback</code>](#getDateTimeCallback) | A function to run when the datetime has loaded. |
-| thisArg | <code>object</code> | An optional object to use as 'this' in your callback function. |
-
-<a name="NGIO.keepSessionAlive"></a>
-
-### NGIO.keepSessionAlive()
-Keeps your ssessions from expiring. Is called automatically.
-This will only hit the server once every 30 seconds, no matter how often you call it.
-
-**Kind**: static method of [<code>NGIO</code>](#NGIO)  
-<a name="NGIO.getConnectionStatus"></a>
-
-### NGIO.getConnectionStatus(callback, thisArg)
-Intended to be called from your game loop, this does an entire process of things based on your Init() options:
- * Checks if the hosting site has a legal copy of this game
- * Checks for a newer version of the game
- * Makes sure you have a user session
- * Checks if the current user is logged in
- * Preloads Medals, Saveslots, etc
- * Logs a new view to your stats
-
-Whenever a new operation begins or ends, the current state will be passed to your callback function.
-
-**Kind**: static method of [<code>NGIO</code>](#NGIO)  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| callback | [<code>getConnectionStatusCallback</code>](#getConnectionStatusCallback) | A function to be called when there's a change of status. Will match one of the STATUS_XXXX constants. |
-| thisArg | <code>object</code> | An optional object to use as 'this' in your callback function. |
+| Param | Type |
+| --- | --- |
+| response | <code>NewgroundsIO.objects.Response</code> | 
 
