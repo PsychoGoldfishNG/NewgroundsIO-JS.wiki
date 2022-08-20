@@ -1,4 +1,4 @@
-== NewgroundsIO.components.App  
+## NewgroundsIO.components.App  
 
  * [checkSession](/PsychoGoldfishNG/NewgroundsIO-JS/wiki/NewgroundsIO.components.App.checkSession)
  * [endSession](/PsychoGoldfishNG/NewgroundsIO-JS/wiki/NewgroundsIO.components.App.endSession)

@@ -1,4 +1,4 @@
-== NewgroundsIO.results.CloudSave  
+## NewgroundsIO.results.CloudSave  
 
  * [clearSlot](/PsychoGoldfishNG/NewgroundsIO-JS/wiki/NewgroundsIO.results.CloudSave.clearSlot)
  * [loadSlot](/PsychoGoldfishNG/NewgroundsIO-JS/wiki/NewgroundsIO.results.CloudSave.loadSlot)

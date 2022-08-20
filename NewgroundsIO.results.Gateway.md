@@ -1,4 +1,4 @@
-== NewgroundsIO.results.Gateway  
+## NewgroundsIO.results.Gateway  
 
  * [getDatetime](/PsychoGoldfishNG/NewgroundsIO-JS/wiki/NewgroundsIO.results.Gateway.getDatetime)
  * [getVersion](/PsychoGoldfishNG/NewgroundsIO-JS/wiki/NewgroundsIO.results.Gateway.getVersion)

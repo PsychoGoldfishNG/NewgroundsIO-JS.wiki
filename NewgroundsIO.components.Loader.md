@@ -1,4 +1,4 @@
-== NewgroundsIO.components.Loader  
+## NewgroundsIO.components.Loader  
 
  * [loadAuthorUrl](/PsychoGoldfishNG/NewgroundsIO-JS/wiki/NewgroundsIO.components.Loader.loadAuthorUrl)
  * [loadMoreGames](/PsychoGoldfishNG/NewgroundsIO-JS/wiki/NewgroundsIO.components.Loader.loadMoreGames)

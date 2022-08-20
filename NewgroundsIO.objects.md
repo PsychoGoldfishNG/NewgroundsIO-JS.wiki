@@ -1,4 +1,4 @@
-== NewgroundsIO.objects  
+## NewgroundsIO.objects  
 
  * [Debug](/PsychoGoldfishNG/NewgroundsIO-JS/wiki/NewgroundsIO.objects.Debug)
  * [Error](/PsychoGoldfishNG/NewgroundsIO-JS/wiki/NewgroundsIO.objects.Error)

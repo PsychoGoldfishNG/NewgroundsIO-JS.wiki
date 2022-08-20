@@ -1,4 +1,4 @@
-== NewgroundsIO.results.App  
+## NewgroundsIO.results.App  
 
  * [checkSession](/PsychoGoldfishNG/NewgroundsIO-JS/wiki/NewgroundsIO.results.App.checkSession)
  * [getCurrentVersion](/PsychoGoldfishNG/NewgroundsIO-JS/wiki/NewgroundsIO.results.App.getCurrentVersion)

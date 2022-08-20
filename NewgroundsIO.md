@@ -1,4 +1,4 @@
-== NewgroundsIO  
+## NewgroundsIO  
 
  * **[components](/PsychoGoldfishNG/NewgroundsIO-JS/wiki/NewgroundsIO.components)**
  * **[objects](/PsychoGoldfishNG/NewgroundsIO-JS/wiki/NewgroundsIO.objects)**
