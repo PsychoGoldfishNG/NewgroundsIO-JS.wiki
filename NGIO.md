@@ -6,17 +6,6 @@
 </dd>
 </dl>
 
-## Functions
-
-<dl>
-<dt><a href="#NGIO.">NGIO.()</a></dt>
-<dd><p>===================== Private Login/Preloader Methods ====================</p>
-</dd>
-<dt><a href="#NGIO.">NGIO.()</a></dt>
-<dd><p>=============================== Private Methods ==============================</p>
-</dd>
-</dl>
-
 ## Typedefs
 
 <dl>
@@ -633,18 +622,6 @@ Whenever a new operation begins or ends, the current state will be passed to you
 | callback | [<code>getConnectionStatusCallback</code>](#getConnectionStatusCallback) | A function to be called when there's a change of status. Will match one of the STATUS_XXXX constants. |
 | thisArg | <code>object</code> | An optional object to use as 'this' in your callback function. |
 
-<a name="NGIO."></a>
-
-## NGIO.()
-===================== Private Login/Preloader Methods ====================
-
-**Kind**: global function  
-<a name="NGIO."></a>
-
-## NGIO.()
-=============================== Private Methods ==============================
-
-**Kind**: global function  
 <a name="unlockMedalCallback"></a>
 
 ## unlockMedalCallback : <code>function</code>
