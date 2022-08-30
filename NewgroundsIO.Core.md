@@ -1,3 +1,18 @@
+## Classes
+
+<dl>
+<dt><a href="#Core">Core</a></dt>
+<dd><p>Class for communicating with the Newgrounds.io API</p>
+</dd>
+</dl>
+
+## Typedefs
+
+<dl>
+<dt><a href="#responseCallback">responseCallback</a> : <code>function</code></dt>
+<dd></dd>
+</dl>
+
 <a name="Core"></a>
 
 ## Core
@@ -132,7 +147,7 @@ Executes any components in the queue.
 
 | Param | Type | Description |
 | --- | --- | --- |
-| callback | <code>function</code> | A function to fire when the queue has finished executing on the server. |
+| callback | [<code>responseCallback</code>](#responseCallback) | A function to fire when the queue has finished executing on the server. |
 | thisArg | <code>object</code> | An optional object to use as 'this' in your callback function. |
 
 <a name="Core+executeComponent"></a>
@@ -145,7 +160,7 @@ Executes any components in the queue.
 | Param | Type | Description |
 | --- | --- | --- |
 | component | <code>NewgroundsIO.BaseComponent</code> | Any NewgroundsIO.components.XXXXX object |
-| callback | <code>function</code> | A function to fire when the queue has finished executing on the server. |
+| callback | [<code>responseCallback</code>](#responseCallback) | A function to fire when the queue has finished executing on the server. |
 | thisArg | <code>object</code> | An optional object to use as 'this' in your callback function. |
 
 <a name="Core+loadComponent"></a>
@@ -170,4 +185,13 @@ Override this if you need to catch responses before they are dispatched to a cal
 | Param | Type |
 | --- | --- |
 | response | <code>NewgroundsIO.objects.Response</code> | 
+
+<a name="responseCallback"></a>
+
+## responseCallback : <code>function</code>
+**Kind**: global typedef  
+
+| Param | Type |
+| --- | --- |
+| serverResponse | <code>NewgroundsIO.objects.Response</code> | 
 

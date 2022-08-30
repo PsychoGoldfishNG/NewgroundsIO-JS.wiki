@@ -1,3 +1,20 @@
+## Classes
+
+<dl>
+<dt><a href="#Session">Session</a></dt>
+<dd><p>Contains information about the current user session.</p>
+</dd>
+</dl>
+
+## Typedefs
+
+<dl>
+<dt><a href="#responseCallback">responseCallback</a> : <code>function</code></dt>
+<dd></dd>
+<dt><a href="#updateCallback">updateCallback</a> : <code>function</code></dt>
+<dd></dd>
+</dl>
+
 <a name="Session"></a>
 
 ## Session
@@ -108,7 +125,7 @@ Logs the user out of their current session, locally and on the server, then call
 
 | Param | Type | Description |
 | --- | --- | --- |
-| callback | <code>function</code> | The callback function. |
+| callback | [<code>responseCallback</code>](#responseCallback) | The callback function. |
 | thisArg | <code>object</code> | An optional object to use as 'this' in your callback function. |
 
 <a name="Session+cancelLogin"></a>
@@ -131,7 +148,7 @@ Call this to update the session process and call a function if there are any cha
 
 | Param | Type | Description |
 | --- | --- | --- |
-| callback | <code>function</code> | The callback function. |
+| callback | [<code>updateCallback</code>](#updateCallback) | The callback function. |
 | thisArg | <code>object</code> | An optional object to use as 'this' in your callback function. |
 
 <a name="Session+startSession"></a>
@@ -155,6 +172,24 @@ This will end the current session on the server
 
 | Param | Type | Description |
 | --- | --- | --- |
-| callback | <code>function</code> | The callback function. |
+| callback | [<code>responseCallback</code>](#responseCallback) | The callback function. |
 | thisArg | <code>object</code> | An optional object to use as 'this' in your callback function. |
+
+<a name="responseCallback"></a>
+
+## responseCallback : <code>function</code>
+**Kind**: global typedef  
+
+| Param | Type |
+| --- | --- |
+| serverResponse | <code>NewgroundsIO.objects.Response</code> | 
+
+<a name="updateCallback"></a>
+
+## updateCallback : <code>function</code>
+**Kind**: global typedef  
+
+| Param | Type |
+| --- | --- |
+| status | <code>string</code> | 
 
