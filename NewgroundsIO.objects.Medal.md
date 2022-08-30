@@ -1,3 +1,18 @@
+## Classes
+
+<dl>
+<dt><a href="#Medal">Medal</a></dt>
+<dd><p>Contains information about a medal.</p>
+</dd>
+</dl>
+
+## Typedefs
+
+<dl>
+<dt><a href="#responseCallback">responseCallback</a> : <code>function</code></dt>
+<dd></dd>
+</dl>
+
 <a name="Medal"></a>
 
 ## Medal
@@ -90,6 +105,15 @@ Unlocks this medal, then fires a callback.
 
 | Param | Type | Description |
 | --- | --- | --- |
-| callback | <code>function</code> | An optional function to call when the medal is unlocked on the server. |
+| callback | [<code>responseCallback</code>](#responseCallback) | An optional function to call when the medal is unlocked on the server. |
 | thisArg | <code>object</code> | An optional object to use as 'this' in your callback function. |
+
+<a name="responseCallback"></a>
+
+## responseCallback : <code>function</code>
+**Kind**: global typedef  
+
+| Param | Type |
+| --- | --- |
+| serverResponse | <code>NewgroundsIO.objects.Response</code> | 
 

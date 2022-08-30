@@ -1,3 +1,20 @@
+## Classes
+
+<dl>
+<dt><a href="#SaveSlot">SaveSlot</a></dt>
+<dd><p>Contains information about a CloudSave slot.</p>
+</dd>
+</dl>
+
+## Typedefs
+
+<dl>
+<dt><a href="#getDataCallback">getDataCallback</a> : <code>function</code></dt>
+<dd></dd>
+<dt><a href="#responseCallback">responseCallback</a> : <code>function</code></dt>
+<dd></dd>
+</dl>
+
 <a name="SaveSlot"></a>
 
 ## SaveSlot
@@ -78,7 +95,7 @@ Loads the save file for this slot then passes its contents to a callback functio
 
 | Param | Type | Description |
 | --- | --- | --- |
-| callback | <code>function</code> | The callback function. |
+| callback | [<code>getDataCallback</code>](#getDataCallback) | A function to call when your data is loaded. |
 | thisArg | <code>object</code> | An optional object to use as 'this' in your callback function. |
 
 <a name="SaveSlot+setData"></a>
@@ -91,7 +108,7 @@ Unlocks this medal, then fires a callback.
 | Param | Type | Description |
 | --- | --- | --- |
 | data | <code>string</code> | The data, in a serialized string, you want to save. |
-| callback | <code>function</code> | An optional function to call when the data is saved on the server. |
+| callback | [<code>responseCallback</code>](#responseCallback) | An optional function to call when the data is saved on the server. |
 | thisArg | <code>object</code> | An optional object to use as 'this' in your callback function. |
 
 <a name="SaveSlot+clearData"></a>
@@ -103,7 +120,7 @@ Clears all data from this slot, then fires a callback
 
 | Param | Type | Description |
 | --- | --- | --- |
-| callback | <code>function</code> | An optional function to call when the data is cleared from the server. |
+| callback | [<code>responseCallback</code>](#responseCallback) | An optional function to call when the data is cleared from the server. |
 | thisArg | <code>object</code> | An optional object to use as 'this' in your callback function. |
 
 <a name="SaveSlot+getDate"></a>
@@ -112,3 +129,21 @@ Clears all data from this slot, then fires a callback
 Gets the date this slot was last updated.
 
 **Kind**: instance method of [<code>SaveSlot</code>](#SaveSlot)  
+<a name="getDataCallback"></a>
+
+## getDataCallback : <code>function</code>
+**Kind**: global typedef  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| data | <code>string</code> | The data loaded from the server |
+
+<a name="responseCallback"></a>
+
+## responseCallback : <code>function</code>
+**Kind**: global typedef  
+
+| Param | Type |
+| --- | --- |
+| serverResponse | <code>NewgroundsIO.objects.Response</code> | 
+
