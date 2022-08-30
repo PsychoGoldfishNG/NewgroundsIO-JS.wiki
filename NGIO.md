@@ -35,91 +35,83 @@ NGIO singleton wrapper for NewgroundsIO Library.
 **Kind**: global class  
 
 * [NGIO](#NGIO)
-    * _instance_
-        * [.ngioCore](#NGIO+ngioCore) : <code>NewgroundsIO.Core</code>
-    * _static_
-        * [.STATUS_INITIALIZED](#NGIO.STATUS_INITIALIZED) : <code>string</code>
-        * [.STATUS_CHECKING_LOCAL_VERSION](#NGIO.STATUS_CHECKING_LOCAL_VERSION) : <code>string</code>
-        * [.STATUS_LOCAL_VERSION_CHECKED](#NGIO.STATUS_LOCAL_VERSION_CHECKED) : <code>string</code>
-        * [.STATUS_PRELOADING_ITEMS](#NGIO.STATUS_PRELOADING_ITEMS) : <code>string</code>
-        * [.STATUS_ITEMS_PRELOADED](#NGIO.STATUS_ITEMS_PRELOADED) : <code>string</code>
-        * [.STATUS_READY](#NGIO.STATUS_READY) : <code>string</code>
-        * [.STATUS_SESSION_UNINITIALIZED](#NGIO.STATUS_SESSION_UNINITIALIZED) : <code>string</code>
-        * [.STATUS_WAITING_FOR_SERVER](#NGIO.STATUS_WAITING_FOR_SERVER) : <code>string</code>
-        * [.STATUS_LOGIN_REQUIRED](#NGIO.STATUS_LOGIN_REQUIRED) : <code>string</code>
-        * [.STATUS_WAITING_FOR_USER](#NGIO.STATUS_WAITING_FOR_USER) : <code>string</code>
-        * [.STATUS_LOGIN_CANCELLED](#NGIO.STATUS_LOGIN_CANCELLED) : <code>string</code>
-        * [.STATUS_LOGIN_SUCCESSFUL](#NGIO.STATUS_LOGIN_SUCCESSFUL) : <code>string</code>
-        * [.STATUS_LOGIN_FAILED](#NGIO.STATUS_LOGIN_FAILED) : <code>string</code>
-        * [.STATUS_USER_LOGGED_OUT](#NGIO.STATUS_USER_LOGGED_OUT) : <code>string</code>
-        * [.STATUS_SERVER_UNAVAILABLE](#NGIO.STATUS_SERVER_UNAVAILABLE) : <code>string</code>
-        * [.STATUS_EXCEEDED_MAX_ATTEMPTS](#NGIO.STATUS_EXCEEDED_MAX_ATTEMPTS) : <code>string</code>
-        * [.isWaitingStatus](#NGIO.isWaitingStatus) : <code>boolean</code>
-        * [.PERIOD_TODAY](#NGIO.PERIOD_TODAY) : <code>string</code>
-        * [.PERIOD_CURRENT_WEEK](#NGIO.PERIOD_CURRENT_WEEK) : <code>string</code>
-        * [.PERIOD_CURRENT_MONTH](#NGIO.PERIOD_CURRENT_MONTH) : <code>string</code>
-        * [.PERIOD_CURRENT_YEAR](#NGIO.PERIOD_CURRENT_YEAR) : <code>string</code>
-        * [.PERIOD_ALL_TIME](#NGIO.PERIOD_ALL_TIME) : <code>string</code>
-        * [.PERIODS](#NGIO.PERIODS) : <code>Array.&lt;string&gt;</code>
-        * [.medals](#NGIO.medals) : <code>Array.&lt;NewgroundsIO.objects.Medal&gt;</code>
-        * [.scoreBoards](#NGIO.scoreBoards) : <code>Array.&lt;NewgroundsIO.objects.ScoreBoard&gt;</code>
-        * [.saveSlots](#NGIO.saveSlots) : <code>Array.&lt;NewgroundsIO.objects.SaveSlot&gt;</code>
-        * [.lastExecution](#NGIO.lastExecution) : <code>Date</code>
-        * [.lastConnectionStatus](#NGIO.lastConnectionStatus) : <code>string</code>
-        * [.sessionError](#NGIO.sessionError) : <code>NewgroundsIO.objects.Error</code>
-        * [.legalHost](#NGIO.legalHost) : <code>boolean</code>
-        * [.isDeprecated](#NGIO.isDeprecated) : <code>boolean</code>
-        * [.newestVersion](#NGIO.newestVersion) : <code>boolean</code>
-        * [.loginPageOpen](#NGIO.loginPageOpen) : <code>boolean</code>
-        * [.gatewayVersion](#NGIO.gatewayVersion) : <code>string</code>
-        * [.lastMedalUnlocked](#NGIO.lastMedalUnlocked) : <code>NewgroundsIO.objects.Medal</code>
-        * [.lastBoardPosted](#NGIO.lastBoardPosted) : <code>NewgroundsIO.objects.ScoreBoard</code>
-        * [.lastScorePosted](#NGIO.lastScorePosted) : <code>NewgroundsIO.objects.Score</code>
-        * [.lastGetScoresResult](#NGIO.lastGetScoresResult) : <code>NewgroundsIO.results.ScoreBoard.getScores</code>
-        * [.lastSaveSlotLoaded](#NGIO.lastSaveSlotLoaded) : <code>NewgroundsIO.objects.SaveSlot</code>
-        * [.lastSaveSlotSaved](#NGIO.lastSaveSlotSaved) : <code>NewgroundsIO.objects.SaveSlot</code>
-        * [.lastDateTime](#NGIO.lastDateTime) : <code>string</code>
-        * [.lastLoggedEvent](#NGIO.lastLoggedEvent) : <code>string</code>
-        * [.lastTimeStamp](#NGIO.lastTimeStamp) : <code>number</code>
-        * [.lastPingSuccess](#NGIO.lastPingSuccess) : <code>boolean</code>
-        * [.isInitialized](#NGIO.isInitialized) : <code>boolean</code>
-        * [.session](#NGIO.session) : <code>NewgroundsIO.objects.Session</code>
-        * [.user](#NGIO.user) : <code>NewgroundsIO.objects.User</code>
-        * [.hasSession](#NGIO.hasSession) : <code>boolean</code>
-        * [.hasUser](#NGIO.hasUser) : <code>boolean</code>
-        * [.isReady](#NGIO.isReady) : <code>boolean</code>
-        * [.version](#NGIO.version) : <code>string</code>
-        * [.debugMode](#NGIO.debugMode) : <code>boolean</code>
-        * [.init(appID, aesKey, options)](#NGIO.init)
-        * [.skipLogin()](#NGIO.skipLogin)
-        * [.openLoginPage()](#NGIO.openLoginPage)
-        * [.cancelLogin()](#NGIO.cancelLogin)
-        * [.logOut()](#NGIO.logOut)
-        * [.loadAuthorUrl()](#NGIO.loadAuthorUrl)
-        * [.loadOfficialUrl()](#NGIO.loadOfficialUrl)
-        * [.loadMoreGames()](#NGIO.loadMoreGames)
-        * [.loadNewgrounds()](#NGIO.loadNewgrounds)
-        * [.loadReferral(referralName)](#NGIO.loadReferral)
-        * [.getMedal(medalID)](#NGIO.getMedal)
-        * [.unlockMedal(medalID, callback, thisArg)](#NGIO.unlockMedal)
-        * [.getScoreBoard(scoreBoardID)](#NGIO.getScoreBoard)
-        * [.postScore(boardID, value, tag, callback, thisArg)](#NGIO.postScore)
-        * [.getScores(boardID, options, callback, thisArg)](#NGIO.getScores)
-        * [.getSaveSlot(saveSlotID)](#NGIO.getSaveSlot)
-        * [.getTotalSaveSlots()](#NGIO.getTotalSaveSlots)
-        * [.getSaveSlotData(slotID, callback, thisArg)](#NGIO.getSaveSlotData)
-        * [.setSaveSlotData(slotID, data, callback, thisArg)](#NGIO.setSaveSlotData)
-        * [.logEvent(eventName, callback, thisArg)](#NGIO.logEvent)
-        * [.getDateTime(callback, thisArg)](#NGIO.getDateTime)
-        * [.keepSessionAlive()](#NGIO.keepSessionAlive)
-        * [.getConnectionStatus(callback, thisArg)](#NGIO.getConnectionStatus)
+    * [.STATUS_INITIALIZED](#NGIO.STATUS_INITIALIZED) : <code>string</code>
+    * [.STATUS_CHECKING_LOCAL_VERSION](#NGIO.STATUS_CHECKING_LOCAL_VERSION) : <code>string</code>
+    * [.STATUS_LOCAL_VERSION_CHECKED](#NGIO.STATUS_LOCAL_VERSION_CHECKED) : <code>string</code>
+    * [.STATUS_PRELOADING_ITEMS](#NGIO.STATUS_PRELOADING_ITEMS) : <code>string</code>
+    * [.STATUS_ITEMS_PRELOADED](#NGIO.STATUS_ITEMS_PRELOADED) : <code>string</code>
+    * [.STATUS_READY](#NGIO.STATUS_READY) : <code>string</code>
+    * [.STATUS_SESSION_UNINITIALIZED](#NGIO.STATUS_SESSION_UNINITIALIZED) : <code>string</code>
+    * [.STATUS_WAITING_FOR_SERVER](#NGIO.STATUS_WAITING_FOR_SERVER) : <code>string</code>
+    * [.STATUS_LOGIN_REQUIRED](#NGIO.STATUS_LOGIN_REQUIRED) : <code>string</code>
+    * [.STATUS_WAITING_FOR_USER](#NGIO.STATUS_WAITING_FOR_USER) : <code>string</code>
+    * [.STATUS_LOGIN_CANCELLED](#NGIO.STATUS_LOGIN_CANCELLED) : <code>string</code>
+    * [.STATUS_LOGIN_SUCCESSFUL](#NGIO.STATUS_LOGIN_SUCCESSFUL) : <code>string</code>
+    * [.STATUS_LOGIN_FAILED](#NGIO.STATUS_LOGIN_FAILED) : <code>string</code>
+    * [.STATUS_USER_LOGGED_OUT](#NGIO.STATUS_USER_LOGGED_OUT) : <code>string</code>
+    * [.STATUS_SERVER_UNAVAILABLE](#NGIO.STATUS_SERVER_UNAVAILABLE) : <code>string</code>
+    * [.STATUS_EXCEEDED_MAX_ATTEMPTS](#NGIO.STATUS_EXCEEDED_MAX_ATTEMPTS) : <code>string</code>
+    * [.isWaitingStatus](#NGIO.isWaitingStatus) : <code>boolean</code>
+    * [.PERIOD_TODAY](#NGIO.PERIOD_TODAY) : <code>string</code>
+    * [.PERIOD_CURRENT_WEEK](#NGIO.PERIOD_CURRENT_WEEK) : <code>string</code>
+    * [.PERIOD_CURRENT_MONTH](#NGIO.PERIOD_CURRENT_MONTH) : <code>string</code>
+    * [.PERIOD_CURRENT_YEAR](#NGIO.PERIOD_CURRENT_YEAR) : <code>string</code>
+    * [.PERIOD_ALL_TIME](#NGIO.PERIOD_ALL_TIME) : <code>string</code>
+    * [.PERIODS](#NGIO.PERIODS) : <code>Array.&lt;string&gt;</code>
+    * [.ngioCore](#NGIO.ngioCore) : <code>NewgroundsIO.Core</code>
+    * [.medals](#NGIO.medals) : <code>Array.&lt;NewgroundsIO.objects.Medal&gt;</code>
+    * [.scoreBoards](#NGIO.scoreBoards) : <code>Array.&lt;NewgroundsIO.objects.ScoreBoard&gt;</code>
+    * [.saveSlots](#NGIO.saveSlots) : <code>Array.&lt;NewgroundsIO.objects.SaveSlot&gt;</code>
+    * [.lastExecution](#NGIO.lastExecution) : <code>Date</code>
+    * [.lastConnectionStatus](#NGIO.lastConnectionStatus) : <code>string</code>
+    * [.sessionError](#NGIO.sessionError) : <code>NewgroundsIO.objects.Error</code>
+    * [.legalHost](#NGIO.legalHost) : <code>boolean</code>
+    * [.isDeprecated](#NGIO.isDeprecated) : <code>boolean</code>
+    * [.newestVersion](#NGIO.newestVersion) : <code>boolean</code>
+    * [.loginPageOpen](#NGIO.loginPageOpen) : <code>boolean</code>
+    * [.gatewayVersion](#NGIO.gatewayVersion) : <code>string</code>
+    * [.lastMedalUnlocked](#NGIO.lastMedalUnlocked) : <code>NewgroundsIO.objects.Medal</code>
+    * [.lastBoardPosted](#NGIO.lastBoardPosted) : <code>NewgroundsIO.objects.ScoreBoard</code>
+    * [.lastScorePosted](#NGIO.lastScorePosted) : <code>NewgroundsIO.objects.Score</code>
+    * [.lastGetScoresResult](#NGIO.lastGetScoresResult) : <code>NewgroundsIO.results.ScoreBoard.getScores</code>
+    * [.lastSaveSlotLoaded](#NGIO.lastSaveSlotLoaded) : <code>NewgroundsIO.objects.SaveSlot</code>
+    * [.lastSaveSlotSaved](#NGIO.lastSaveSlotSaved) : <code>NewgroundsIO.objects.SaveSlot</code>
+    * [.lastDateTime](#NGIO.lastDateTime) : <code>string</code>
+    * [.lastLoggedEvent](#NGIO.lastLoggedEvent) : <code>string</code>
+    * [.lastTimeStamp](#NGIO.lastTimeStamp) : <code>number</code>
+    * [.lastPingSuccess](#NGIO.lastPingSuccess) : <code>boolean</code>
+    * [.isInitialized](#NGIO.isInitialized) : <code>boolean</code>
+    * [.session](#NGIO.session) : <code>NewgroundsIO.objects.Session</code>
+    * [.user](#NGIO.user) : <code>NewgroundsIO.objects.User</code>
+    * [.hasSession](#NGIO.hasSession) : <code>boolean</code>
+    * [.hasUser](#NGIO.hasUser) : <code>boolean</code>
+    * [.isReady](#NGIO.isReady) : <code>boolean</code>
+    * [.version](#NGIO.version) : <code>string</code>
+    * [.debugMode](#NGIO.debugMode) : <code>boolean</code>
+    * [.init(appID, aesKey, options)](#NGIO.init)
+    * [.skipLogin()](#NGIO.skipLogin)
+    * [.openLoginPage()](#NGIO.openLoginPage)
+    * [.cancelLogin()](#NGIO.cancelLogin)
+    * [.logOut()](#NGIO.logOut)
+    * [.loadAuthorUrl()](#NGIO.loadAuthorUrl)
+    * [.loadOfficialUrl()](#NGIO.loadOfficialUrl)
+    * [.loadMoreGames()](#NGIO.loadMoreGames)
+    * [.loadNewgrounds()](#NGIO.loadNewgrounds)
+    * [.loadReferral(referralName)](#NGIO.loadReferral)
+    * [.getMedal(medalID)](#NGIO.getMedal)
+    * [.unlockMedal(medalID, callback, thisArg)](#NGIO.unlockMedal)
+    * [.getScoreBoard(scoreBoardID)](#NGIO.getScoreBoard)
+    * [.postScore(boardID, value, tag, callback, thisArg)](#NGIO.postScore)
+    * [.getScores(boardID, options, callback, thisArg)](#NGIO.getScores)
+    * [.getSaveSlot(saveSlotID)](#NGIO.getSaveSlot)
+    * [.getTotalSaveSlots()](#NGIO.getTotalSaveSlots)
+    * [.getSaveSlotData(slotID, callback, thisArg)](#NGIO.getSaveSlotData)
+    * [.setSaveSlotData(slotID, data, callback, thisArg)](#NGIO.setSaveSlotData)
+    * [.logEvent(eventName, callback, thisArg)](#NGIO.logEvent)
+    * [.getDateTime(callback, thisArg)](#NGIO.getDateTime)
+    * [.keepSessionAlive()](#NGIO.keepSessionAlive)
+    * [.getConnectionStatus(callback, thisArg)](#NGIO.getConnectionStatus)
 
-<a name="NGIO+ngioCore"></a>
-
-### ngiO.ngioCore : <code>NewgroundsIO.Core</code>
-A reference to the NewgroundsIO.Core instance created in Init().
-
-**Kind**: instance property of [<code>NGIO</code>](#NGIO)  
 <a name="NGIO.STATUS_INITIALIZED"></a>
 
 ### NGIO.STATUS\_INITIALIZED : <code>string</code>
@@ -213,6 +205,12 @@ Will be true if the current connection status is one requiring a 'please wait' m
 <a name="NGIO.PERIODS"></a>
 
 ### NGIO.PERIODS : <code>Array.&lt;string&gt;</code>
+**Kind**: static property of [<code>NGIO</code>](#NGIO)  
+<a name="NGIO.ngioCore"></a>
+
+### NGIO.ngioCore : <code>NewgroundsIO.Core</code>
+A reference to the NewgroundsIO.Core instance created in Init().
+
 **Kind**: static property of [<code>NGIO</code>](#NGIO)  
 <a name="NGIO.medals"></a>
 
