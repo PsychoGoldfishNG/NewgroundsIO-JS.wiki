@@ -15,6 +15,8 @@ Contains information about a CloudSave slot.
     * [.hasData](#SaveSlot+hasData)
     * [.getData(callback, thisArg)](#SaveSlot+getData)
     * [.setData(data, callback, thisArg)](#SaveSlot+setData)
+    * [.clearData(callback, thisArg)](#SaveSlot+clearData)
+    * [.getDate()](#SaveSlot+getDate) ⇒ <code>Date</code>
 
 <a name="new_SaveSlot_new"></a>
 
@@ -87,3 +89,21 @@ Unlocks this medal, then fires a callback.
 | callback | <code>function</code> | An optional function to call when the data is saved on the server. |
 | thisArg | <code>object</code> | An optional object to use as 'this' in your callback function. |
 
+<a name="SaveSlot+clearData"></a>
+
+### saveSlot.clearData(callback, thisArg)
+Clears all data from this slot, then fires a callback
+
+**Kind**: instance method of [<code>SaveSlot</code>](#SaveSlot)  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| callback | <code>function</code> | An optional function to call when the data is cleared from the server. |
+| thisArg | <code>object</code> | An optional object to use as 'this' in your callback function. |
+
+<a name="SaveSlot+getDate"></a>
+
+### saveSlot.getDate() ⇒ <code>Date</code>
+Gets the date this slot was last updated.
+
+**Kind**: instance method of [<code>SaveSlot</code>](#SaveSlot)  

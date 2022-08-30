@@ -54,6 +54,7 @@ NGIO singleton wrapper for NewgroundsIO Library.
         * [.STATUS_USER_LOGGED_OUT](#NGIO.STATUS_USER_LOGGED_OUT) : <code>string</code>
         * [.STATUS_SERVER_UNAVAILABLE](#NGIO.STATUS_SERVER_UNAVAILABLE) : <code>string</code>
         * [.STATUS_EXCEEDED_MAX_ATTEMPTS](#NGIO.STATUS_EXCEEDED_MAX_ATTEMPTS) : <code>string</code>
+        * [.isWaitingStatus](#NGIO.isWaitingStatus) : <code>boolean</code>
         * [.PERIOD_TODAY](#NGIO.PERIOD_TODAY) : <code>string</code>
         * [.PERIOD_CURRENT_WEEK](#NGIO.PERIOD_CURRENT_WEEK) : <code>string</code>
         * [.PERIOD_CURRENT_MONTH](#NGIO.PERIOD_CURRENT_MONTH) : <code>string</code>
@@ -103,7 +104,7 @@ NGIO singleton wrapper for NewgroundsIO Library.
         * [.unlockMedal(medalID, callback, thisArg)](#NGIO.unlockMedal)
         * [.getScoreBoard(scoreBoardID)](#NGIO.getScoreBoard)
         * [.postScore(boardID, value, tag, callback, thisArg)](#NGIO.postScore)
-        * [.getScores(boardID, period, tag, social, callback, thisArg)](#NGIO.getScores)
+        * [.getScores(boardID, options, callback, thisArg)](#NGIO.getScores)
         * [.getSaveSlot(saveSlotID)](#NGIO.getSaveSlot)
         * [.getTotalSaveSlots()](#NGIO.getTotalSaveSlots)
         * [.getSaveSlotData(slotID, callback, thisArg)](#NGIO.getSaveSlotData)
@@ -182,6 +183,12 @@ A reference to the NewgroundsIO.Core instance created in Init().
 <a name="NGIO.STATUS_EXCEEDED_MAX_ATTEMPTS"></a>
 
 ### NGIO.STATUS\_EXCEEDED\_MAX\_ATTEMPTS : <code>string</code>
+**Kind**: static property of [<code>NGIO</code>](#NGIO)  
+<a name="NGIO.isWaitingStatus"></a>
+
+### NGIO.isWaitingStatus : <code>boolean</code>
+Will be true if the current connection status is one requiring a 'please wait' message
+
 **Kind**: static property of [<code>NGIO</code>](#NGIO)  
 <a name="NGIO.PERIOD_TODAY"></a>
 
@@ -512,7 +519,7 @@ Posts a score and returns the score and scoreboard to an optional callback funct
 
 <a name="NGIO.getScores"></a>
 
-### NGIO.getScores(boardID, period, tag, social, callback, thisArg)
+### NGIO.getScores(boardID, options, callback, thisArg)
 Gets the best scores for a board and returns the board, score list, period, tag and social bool to an optional callback.
 
 **Kind**: static method of [<code>NGIO</code>](#NGIO)  
@@ -520,9 +527,12 @@ Gets the best scores for a board and returns the board, score list, period, tag 
 | Param | Type | Description |
 | --- | --- | --- |
 | boardID | <code>number</code> | The id of the scoreboard you loading from. |
-| period | <code>string</code> | The time period to get scores from. Will match one of the PERIOD_XXXX constants. |
-| tag | <code>string</code> | An optional tag to filter results by (use null for no tag). |
-| social | <code>boolean</code> | Set to true to only get scores from the user's friends. |
+| options | <code>object</code> | Any lookup options you want to use. |
+| options.period | <code>string</code> | The time period to get scores from. Will match one of the PERIOD_XXXX constants. |
+| options.tag | <code>string</code> | An optional tag to filter results by (use null for no tag). |
+| options.social | <code>boolean</code> | Set to true to only get scores from the user's friends. |
+| options.skip | <code>Number</code> | The number of scores to skip. |
+| options.limit | <code>Number</code> | The total number of scores to load. |
 | callback | [<code>getScoresCallback</code>](#getScoresCallback) | A function to run when the scores have been loaded. |
 | thisArg | <code>object</code> | An optional object to use as 'this' in your callback function. |
 
@@ -650,9 +660,12 @@ Whenever a new operation begins or ends, the current state will be passed to you
 | --- | --- |
 | scoreBoard | <code>NewgroundsIO.objects.ScoreBoard</code> | 
 | score | <code>NewgroundsIO.objects.Score</code> | 
-| period | <code>string</code> | 
-| tag | <code>string</code> | 
-| social | <code>boolean</code> | 
+| options | <code>object</code> | 
+| options.period | <code>string</code> | 
+| options.tag | <code>string</code> | 
+| options.social | <code>boolean</code> | 
+| options.skip | <code>Number</code> | 
+| options.limit | <code>Number</code> | 
 
 <a name="getSaveSlotDataCallback"></a>
 
