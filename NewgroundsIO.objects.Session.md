@@ -78,19 +78,19 @@ The current state of this session.
 <a name="Session+statusChanged"></a>
 
 ### session.statusChanged : <code>boolean</code>
-The current state of this session.
+Will be true if the session state changed the last time update() was called.
 
 **Kind**: instance property of [<code>Session</code>](#Session)  
 <a name="Session+waiting"></a>
 
 ### session.waiting : <code>boolean</code>
-The current state of this session.
+Will be true if the current state is one where we are waiting for something to happen.
 
 **Kind**: instance property of [<code>Session</code>](#Session)  
 <a name="Session+storageKey"></a>
 
 ### session.storageKey : <code>boolean</code>
-The current state of this session.
+The localStorage key used to save a session id.
 
 **Kind**: instance property of [<code>Session</code>](#Session)  
 <a name="Session+openLoginPage"></a>
