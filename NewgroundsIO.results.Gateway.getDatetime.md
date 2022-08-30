@@ -19,6 +19,8 @@ Constructor
 | Param | Type | Description |
 | --- | --- | --- |
 | props | <code>object</code> | An object of initial properties for this instance |
+| props.datetime | <code>String</code> | The server's date and time in ISO 8601 format. |
+| props.timestamp | <code>Number</code> | The current UNIX timestamp on the server. |
 
 <a name="getDatetime+datetime"></a>
 

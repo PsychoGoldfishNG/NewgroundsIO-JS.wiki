@@ -27,6 +27,11 @@ Constructor
 | Param | Type | Description |
 | --- | --- | --- |
 | props | <code>object</code> | An object of initial properties for this instance |
+| props.id | <code>Number</code> | The slot number. |
+| props.size | <code>Number</code> | The size of the save data in bytes. |
+| props.datetime | <code>String</code> | A date and time (in ISO 8601 format) representing when this slot was last saved. |
+| props.timestamp | <code>Number</code> | A unix timestamp representing when this slot was last saved. |
+| props.url | <code>String</code> | The URL containing the actual save data for this slot, or null if this slot has no data. |
 
 <a name="SaveSlot+id"></a>
 

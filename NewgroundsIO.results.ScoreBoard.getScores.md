@@ -23,6 +23,12 @@ Constructor
 | Param | Type | Description |
 | --- | --- | --- |
 | props | <code>object</code> | An object of initial properties for this instance |
+| props.period | <code>String</code> | The time-frame the scores belong to. See notes for acceptable values. |
+| props.social | <code>Boolean</code> | Will return true if scores were loaded in social context ('social' set to true and a session or 'user' were provided). |
+| props.limit | <code>Number</code> | The query skip that was used. |
+| props.scoreboard | <code>NewgroundsIO.objects.ScoreBoard</code> | The NewgroundsIO.objects.ScoreBoard being queried. |
+| props.scores | <code>Array.&lt;NewgroundsIO.objects.Score&gt;</code> | An array of NewgroundsIO.objects.Score objects. |
+| props.user | <code>NewgroundsIO.objects.User</code> | The NewgroundsIO.objects.User the score list is associated with (either as defined in the 'user' param, or extracted from the current session when 'social' is set to true) |
 
 <a name="getScores+period"></a>
 

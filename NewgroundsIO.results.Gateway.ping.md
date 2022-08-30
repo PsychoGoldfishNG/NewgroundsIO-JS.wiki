@@ -18,6 +18,7 @@ Constructor
 | Param | Type | Description |
 | --- | --- | --- |
 | props | <code>object</code> | An object of initial properties for this instance |
+| props.pong | <code>String</code> | Will always return a value of 'pong' |
 
 <a name="ping+pong"></a>
 

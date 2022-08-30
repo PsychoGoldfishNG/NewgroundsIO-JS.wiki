@@ -26,6 +26,14 @@ Constructor
 | Param | Type | Description |
 | --- | --- | --- |
 | props | <code>object</code> | An object of initial properties for this instance |
+| props.id | <code>Number</code> | The numeric ID of the medal. |
+| props.name | <code>String</code> | The name of the medal. |
+| props.description | <code>String</code> | A short description of the medal. |
+| props.icon | <code>String</code> | The URL for the medal's icon. |
+| props.value | <code>Number</code> | The medal's point value. |
+| props.difficulty | <code>Number</code> | The difficulty id of the medal. |
+| props.secret | <code>Boolean</code> |  |
+| props.unlocked | <code>Boolean</code> | This will only be set if a valid user session exists. |
 
 <a name="Medal+id"></a>
 

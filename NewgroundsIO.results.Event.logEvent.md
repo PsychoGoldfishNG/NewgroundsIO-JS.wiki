@@ -18,6 +18,7 @@ Constructor
 | Param | Type | Description |
 | --- | --- | --- |
 | props | <code>object</code> | An object of initial properties for this instance |
+| props.event_name | <code>String</code> |  |
 
 <a name="logEvent+event_name"></a>
 

@@ -18,6 +18,7 @@ Constructor
 | Param | Type | Description |
 | --- | --- | --- |
 | props | <code>object</code> | An object of initial properties for this instance |
+| props.medals | <code>Array.&lt;NewgroundsIO.objects.Medal&gt;</code> | An array of medal objects. |
 
 <a name="getList+medals"></a>
 

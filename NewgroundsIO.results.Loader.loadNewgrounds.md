@@ -18,6 +18,7 @@ Constructor
 | Param | Type | Description |
 | --- | --- | --- |
 | props | <code>object</code> | An object of initial properties for this instance |
+| props.url | <code>String</code> |  |
 
 <a name="loadNewgrounds+url"></a>
 

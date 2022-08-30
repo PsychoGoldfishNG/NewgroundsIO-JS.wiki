@@ -21,6 +21,10 @@ Constructor
 | Param | Type | Description |
 | --- | --- | --- |
 | props | <code>object</code> | An object of initial properties for this instance |
+| props.user | <code>NewgroundsIO.objects.User</code> | The user who earned score. If this property is absent, the score belongs to the active user. |
+| props.value | <code>Number</code> | The integer value of the score. |
+| props.formatted_value | <code>String</code> | The score value in the format selected in your scoreboard settings. |
+| props.tag | <code>String</code> | The tag attached to this score (if any). |
 
 <a name="Score+user"></a>
 

@@ -18,6 +18,7 @@ Constructor
 | Param | Type | Description |
 | --- | --- | --- |
 | props | <code>object</code> | An object of initial properties for this instance |
+| props.host_approved | <code>Boolean</code> |  |
 
 <a name="getHostLicense+host_approved"></a>
 

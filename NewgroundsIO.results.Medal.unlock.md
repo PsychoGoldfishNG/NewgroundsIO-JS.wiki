@@ -19,6 +19,8 @@ Constructor
 | Param | Type | Description |
 | --- | --- | --- |
 | props | <code>object</code> | An object of initial properties for this instance |
+| props.medal | <code>NewgroundsIO.objects.Medal</code> | The NewgroundsIO.objects.Medal that was unlocked. |
+| props.medal_score | <code>Number</code> | The user's new medal score. |
 
 <a name="unlock+medal"></a>
 

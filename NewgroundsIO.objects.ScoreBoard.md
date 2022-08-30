@@ -20,6 +20,8 @@ Constructor
 | Param | Type | Description |
 | --- | --- | --- |
 | props | <code>object</code> | An object of initial properties for this instance |
+| props.id | <code>Number</code> | The numeric ID of the scoreboard. |
+| props.name | <code>String</code> | The name of the scoreboard. |
 
 <a name="ScoreBoard+id"></a>
 

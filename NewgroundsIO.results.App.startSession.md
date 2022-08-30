@@ -18,6 +18,7 @@ Constructor
 | Param | Type | Description |
 | --- | --- | --- |
 | props | <code>object</code> | An object of initial properties for this instance |
+| props.session | <code>NewgroundsIO.objects.Session</code> |  |
 
 <a name="startSession+session"></a>
 

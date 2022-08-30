@@ -19,6 +19,8 @@ Constructor
 | Param | Type | Description |
 | --- | --- | --- |
 | props | <code>object</code> | An object of initial properties for this instance |
+| props.scoreboard | <code>NewgroundsIO.objects.ScoreBoard</code> | The NewgroundsIO.objects.ScoreBoard that was posted to. |
+| props.score | <code>NewgroundsIO.objects.Score</code> | The NewgroundsIO.objects.Score that was posted to the board. |
 
 <a name="postScore+scoreboard"></a>
 

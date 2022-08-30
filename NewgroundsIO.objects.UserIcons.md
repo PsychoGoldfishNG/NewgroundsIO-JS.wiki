@@ -20,6 +20,9 @@ Constructor
 | Param | Type | Description |
 | --- | --- | --- |
 | props | <code>object</code> | An object of initial properties for this instance |
+| props.small | <code>String</code> | The URL of the user's small icon |
+| props.medium | <code>String</code> | The URL of the user's medium icon |
+| props.large | <code>String</code> | The URL of the user's large icon |
 
 <a name="UserIcons+small"></a>
 

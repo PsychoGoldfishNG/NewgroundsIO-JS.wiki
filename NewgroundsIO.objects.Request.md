@@ -22,6 +22,11 @@ Constructor
 | Param | Type | Description |
 | --- | --- | --- |
 | props | <code>object</code> | An object of initial properties for this instance |
+| props.app_id | <code>String</code> | Your application's unique ID. |
+| props.execute | <code>NewgroundsIO.objects.Execute</code> \| <code>Array.&lt;NewgroundsIO.objects.Execute&gt;</code> | A NewgroundsIO.objects.Execute object, or array of one-or-more NewgroundsIO.objects.Execute objects. |
+| props.session_id | <code>String</code> | An optional login session id. |
+| props.debug | <code>Boolean</code> | If set to true, calls will be executed in debug mode. |
+| props.echo | <code>mixed</code> | An optional value that will be returned, verbatim, in the NewgroundsIO.objects.Response object. |
 
 <a name="Request+execute"></a>
 

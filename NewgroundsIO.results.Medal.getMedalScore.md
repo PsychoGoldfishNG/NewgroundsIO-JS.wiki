@@ -18,6 +18,7 @@ Constructor
 | Param | Type | Description |
 | --- | --- | --- |
 | props | <code>object</code> | An object of initial properties for this instance |
+| props.medal_score | <code>Number</code> | The user's medal score. |
 
 <a name="getMedalScore+medal_score"></a>
 

@@ -33,6 +33,11 @@ Constructor
 | Param | Type | Description |
 | --- | --- | --- |
 | props | <code>object</code> | An object of initial properties for this instance |
+| props.id | <code>String</code> | A unique session identifier |
+| props.user | <code>NewgroundsIO.objects.User</code> | If the user has not signed in, or granted access to your app, this will be null |
+| props.expired | <code>Boolean</code> | If true, the session_id is expired. Use App.startSession to get a new one. |
+| props.remember | <code>Boolean</code> | If true, the user would like you to remember their session id. |
+| props.passport_url | <code>String</code> | If the session has no associated user but is not expired, this property will provide a URL that can be used to sign the user in. |
 
 <a name="Session+id"></a>
 

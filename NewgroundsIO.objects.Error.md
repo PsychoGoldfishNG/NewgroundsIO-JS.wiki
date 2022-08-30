@@ -17,6 +17,8 @@ Constructor
 | Param | Type | Description |
 | --- | --- | --- |
 | props | <code>object</code> | An object of initial properties for this instance |
+| props.message | <code>String</code> | Contains details about the error. |
+| props.code | <code>Number</code> | A code indication the error type. |
 
 <a name="Error+message"></a>
 

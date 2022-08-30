@@ -18,6 +18,7 @@ Constructor
 | Param | Type | Description |
 | --- | --- | --- |
 | props | <code>object</code> | An object of initial properties for this instance |
+| props.scoreboards | <code>Array.&lt;NewgroundsIO.objects.ScoreBoard&gt;</code> | An array of NewgroundsIO.objects.ScoreBoard objects. |
 
 <a name="getBoards+scoreboards"></a>
 

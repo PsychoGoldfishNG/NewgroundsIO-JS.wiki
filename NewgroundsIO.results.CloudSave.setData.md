@@ -18,6 +18,7 @@ Constructor
 | Param | Type | Description |
 | --- | --- | --- |
 | props | <code>object</code> | An object of initial properties for this instance |
+| props.slot | <code>NewgroundsIO.objects.SaveSlot</code> |  |
 
 <a name="setData+slot"></a>
 

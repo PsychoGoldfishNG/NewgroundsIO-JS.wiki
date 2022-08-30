@@ -21,6 +21,10 @@ Constructor
 | Param | Type | Description |
 | --- | --- | --- |
 | props | <code>object</code> | An object of initial properties for this instance |
+| props.id | <code>Number</code> | The user's numeric ID. |
+| props.name | <code>String</code> | The user's textual name. |
+| props.icons | <code>NewgroundsIO.objects.UserIcons</code> | The user's icon images. |
+| props.supporter | <code>Boolean</code> | Returns true if the user has a Newgrounds Supporter upgrade. |
 
 <a name="User+id"></a>
 

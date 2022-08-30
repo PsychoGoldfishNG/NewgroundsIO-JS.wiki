@@ -19,6 +19,8 @@ Constructor
 | Param | Type | Description |
 | --- | --- | --- |
 | props | <code>object</code> | An object of initial properties for this instance |
+| props.current_version | <code>String</code> | The version number of the app as defined in your "Version Control" settings. |
+| props.client_deprecated | <code>Boolean</code> | Notes whether the client-side app is using a lower version number. |
 
 <a name="getCurrentVersion+current_version"></a>
 

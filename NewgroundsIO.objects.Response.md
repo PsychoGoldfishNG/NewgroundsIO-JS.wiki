@@ -25,6 +25,14 @@ Constructor
 | Param | Type | Description |
 | --- | --- | --- |
 | props | <code>object</code> | An object of initial properties for this instance |
+| props.app_id | <code>String</code> | Your application's unique ID |
+| props.success | <code>Boolean</code> | If false, there was a problem with your 'request' object. Details will be in the error property. |
+| props.debug | <code>NewgroundsIO.objects.Debug</code> | Contains extra information you may need when debugging (debug mode only). |
+| props.result | <code>NewgroundsIO.BaseResult</code> \| <code>Array.&lt;NewgroundsIO.BaseResult&gt;</code> | This will be a NewgroundsIO.results.XXXXXX object, or an array containing one-or-more NewgroundsIO.results.XXXXXX objects. |
+| props.error | <code>NewgroundsIO.objects.Error</code> | This will contain any error info if the success property is false. |
+| props.api_version | <code>String</code> | If there was an error, this will contain the current version number of the API gateway. |
+| props.help_url | <code>String</code> | If there was an error, this will contain the URL for our help docs. |
+| props.echo | <code>mixed</code> | If you passed an 'echo' value in your request object, it will be echoed here. |
 
 <a name="Response+app_id"></a>
 

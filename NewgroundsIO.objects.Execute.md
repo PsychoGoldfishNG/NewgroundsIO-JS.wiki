@@ -24,6 +24,10 @@ Constructor
 | Param | Type | Description |
 | --- | --- | --- |
 | props | <code>object</code> | An object of initial properties for this instance |
+| props.component | <code>String</code> | The name of the component you want to call, ie 'App.connect'. |
+| props.parameters | <code>Object</code> \| <code>Array.&lt;Object&gt;</code> | An object of parameters you want to pass to the component. |
+| props.secure | <code>String</code> | A an encrypted NewgroundsIO.objects.Execute object or array of NewgroundsIO.objects.Execute objects. |
+| props.echo | <code>mixed</code> | An optional value that will be returned, verbatim, in the NewgroundsIO.objects.Result object. |
 
 <a name="Execute+component"></a>
 
