@@ -19,6 +19,8 @@ Constructor
 | Param | Type | Description |
 | --- | --- | --- |
 | props | <code>object</code> | An object of initial properties for this instance |
+| props.host | <code>String</code> | The domain hosting your app. Example: "newgrounds.com", "localHost" |
+| props.event_name | <code>String</code> | The name of your custom event as defined in your Referrals & Events settings. |
 
 <a name="logEvent+host"></a>
 

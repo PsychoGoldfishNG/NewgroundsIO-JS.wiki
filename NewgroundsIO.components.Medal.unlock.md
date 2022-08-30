@@ -18,6 +18,7 @@ Constructor
 | Param | Type | Description |
 | --- | --- | --- |
 | props | <code>object</code> | An object of initial properties for this instance |
+| props.id | <code>Number</code> | The numeric ID of the medal to unlock. |
 
 <a name="unlock+id"></a>
 

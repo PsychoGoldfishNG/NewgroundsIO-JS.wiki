@@ -18,6 +18,7 @@ Constructor
 | Param | Type | Description |
 | --- | --- | --- |
 | props | <code>object</code> | An object of initial properties for this instance |
+| props.version | <code>String</code> | The version number (in "X.Y.Z" format) of the client-side app. (default = "0.0.0") |
 
 <a name="getCurrentVersion+version"></a>
 

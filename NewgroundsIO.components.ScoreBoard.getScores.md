@@ -24,6 +24,13 @@ Constructor
 | Param | Type | Description |
 | --- | --- | --- |
 | props | <code>object</code> | An object of initial properties for this instance |
+| props.id | <code>Number</code> | The numeric ID of the scoreboard. |
+| props.period | <code>String</code> | The time-frame to pull scores from (see notes for acceptable values). |
+| props.tag | <code>String</code> | A tag to filter results by. |
+| props.social | <code>Boolean</code> | If set to true, only social scores will be loaded (scores by the user and their friends). This param will be ignored if there is no valid session id and the 'user' param is absent. |
+| props.user | <code>mixed</code> | A user's ID or name.  If 'social' is true, this user and their friends will be included. Otherwise, only scores for this user will be loaded. If this param is missing and there is a valid session id, that user will be used by default. |
+| props.skip | <code>Number</code> | An integer indicating the number of scores to skip before starting the list. Default = 0. |
+| props.limit | <code>Number</code> | An integer indicating the number of scores to include in the list. Default = 10. |
 
 <a name="getScores+id"></a>
 

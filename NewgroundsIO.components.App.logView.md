@@ -18,6 +18,7 @@ Constructor
 | Param | Type | Description |
 | --- | --- | --- |
 | props | <code>object</code> | An object of initial properties for this instance |
+| props.host | <code>String</code> | The domain hosting your app. Examples: "www.somesite.com", "localHost" |
 
 <a name="logView+host"></a>
 

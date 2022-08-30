@@ -20,6 +20,10 @@ Constructor
 | Param | Type | Description |
 | --- | --- | --- |
 | props | <code>object</code> | An object of initial properties for this instance |
+| props.host | <code>String</code> | The domain hosting your app. Example: "www.somesite.com", "localHost" |
+| props.referral_name | <code>String</code> | The name of the referral (as defined in your "Referrals & Events" settings). |
+| props.redirect | <code>Boolean</code> | Set this to false to get a JSON response containing the URL instead of doing an actual redirect. |
+| props.log_stat | <code>Boolean</code> | Set this to false to skip logging this as a referral event. |
 
 <a name="loadReferral+referral_name"></a>
 

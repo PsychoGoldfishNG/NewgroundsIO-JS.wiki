@@ -18,6 +18,7 @@ Constructor
 | Param | Type | Description |
 | --- | --- | --- |
 | props | <code>object</code> | An object of initial properties for this instance |
+| props.host | <code>String</code> | The host domain to check (ei, somesite.com). |
 
 <a name="getHostLicense+host"></a>
 

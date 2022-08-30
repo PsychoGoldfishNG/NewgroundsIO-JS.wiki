@@ -20,6 +20,9 @@ Constructor
 | Param | Type | Description |
 | --- | --- | --- |
 | props | <code>object</code> | An object of initial properties for this instance |
+| props.id | <code>Number</code> | The numeric ID of the scoreboard. |
+| props.value | <code>Number</code> | The int value of the score. |
+| props.tag | <code>String</code> | An optional tag that can be used to filter scores via ScoreBoard.getScores |
 
 <a name="postScore+id"></a>
 

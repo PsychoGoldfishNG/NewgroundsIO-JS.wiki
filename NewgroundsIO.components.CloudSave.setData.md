@@ -19,6 +19,8 @@ Constructor
 | Param | Type | Description |
 | --- | --- | --- |
 | props | <code>object</code> | An object of initial properties for this instance |
+| props.id | <code>Number</code> | The slot number. |
+| props.data | <code>String</code> | The data you want to save. |
 
 <a name="setData+id"></a>
 
