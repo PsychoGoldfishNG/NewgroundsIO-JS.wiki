@@ -39,71 +39,71 @@ Here's an example:
 ```js
 // ... in game loop ...
 
-	// Note: the callback function only fires if there's a change in status
-	NGIO.getConnectionStatus(function(status) {
-		
-		// You could hide any login/preload UI elements here (we'll show what we need later).
+    // Note: the callback function only fires if there's a change in status
+    NGIO.getConnectionStatus(function(status) {
+        
+        // You could hide any login/preload UI elements here (we'll show what we need later).
 
-		// This is a generic check to see if we're waiting for something...
-		if (NGIO.isWaitingStatus) {
-			// We're either waiting for the server to respond, or the user to sign in on Newgrounds.
-			// Show a "please wait" message and/or a spinner so the player knows something is happening
-		}
+        // This is a generic check to see if we're waiting for something...
+        if (NGIO.isWaitingStatus) {
+            // We're either waiting for the server to respond, or the user to sign in on Newgrounds.
+            // Show a "please wait" message and/or a spinner so the player knows something is happening
+        }
 
-		// check the actual connection status
-		switch (status) {
+        // check the actual connection status
+        switch (status) {
 
-			// we have version and license info
-			case NGIO.STATUS_LOCAL_VERSION_CHECKED:
+            // we have version and license info
+            case NGIO.STATUS_LOCAL_VERSION_CHECKED:
 
-				if (NGIO.isDeprecated) {
-					// this copy of the game is out of date
-					// (or you forgot to update the version number in your init() call)
+                if (NGIO.isDeprecated) {
+                    // this copy of the game is out of date
+                    // (or you forgot to update the version number in your init() call)
 
-					// Show a 'new version available' button that calls
-					// NGIO.loadOfficialUrl();
-				}
+                    // Show a 'new version available' button that calls
+                    // NGIO.loadOfficialUrl();
+                }
 
-				if (!NGIO.legalHost) {
-					// the site hosting this copy has been blocked
+                if (!NGIO.legalHost) {
+                    // the site hosting this copy has been blocked
 
-					// show the player a message ("This site is illegally hosting this game") , and add a button that calls
-					// NGIO.loadOfficialUrl();
-				}
+                    // show the player a message ("This site is illegally hosting this game") , and add a button that calls
+                    // NGIO.loadOfficialUrl();
+                }
 
-				break;
+                break;
 
-			// user needs to log in
-			case NGIO.STATUS_LOGIN_REQUIRED:
+            // user needs to log in
+            case NGIO.STATUS_LOGIN_REQUIRED:
 
-				// present the user with a message ("This game uses features that require a Newgrounds account")
-				// along with 2 buttons:
+                // present the user with a message ("This game uses features that require a Newgrounds account")
+                // along with 2 buttons:
 
-				// A "Log In" button that calls NGIO.openLoginPage();
-				// A "No Thanks: button that calls NGIO.skipLogin();
+                // A "Log In" button that calls NGIO.openLoginPage();
+                // A "No Thanks: button that calls NGIO.skipLogin();
 
-				break;
+                break;
 
-			// We are waiting for the user to log in (they should have a login page in a new browser tab)
-			case NGIO.STATUS_WAITING_FOR_USER:
+            // We are waiting for the user to log in (they should have a login page in a new browser tab)
+            case NGIO.STATUS_WAITING_FOR_USER:
 
-				// It's possible the user may close the login page without signing in.
-				// Show a "Cancel Login" button that calls NGIO.cancelLogin();
-				
-				break;
+                // It's possible the user may close the login page without signing in.
+                // Show a "Cancel Login" button that calls NGIO.cancelLogin();
+                
+                break;
 
-			// user needs to log in
-			case NGIO.STATUS_READY:
+            // user needs to log in
+            case NGIO.STATUS_READY:
 
-				// Everything should be loaded.
+                // Everything should be loaded.
 
-				// If NGIO.hasUser is false, the user opted not to sign in, so you may
-				// need to do some special handling in your game.
-				
-				break;
-		}
+                // If NGIO.hasUser is false, the user opted not to sign in, so you may
+                // need to do some special handling in your game.
+                
+                break;
+        }
 
-	});
+    });
 ```
 
 *Note:* If the user isn't logged in, and you want to skip any API calls during gameplay, you can simply check if NGIO.hasUser is true or false.  
@@ -123,24 +123,21 @@ NGIO.keepSessionAlive();
 If you set up any events and/or referrals in your project, use them like so: 
 
 ```js
-// In your game code...
+// Open Newgrounds.
+NGIO.loadNewgrounds();
 
-    // Open Newgrounds.
-    NGIO.loadNewgrounds();
+// Open the game portal on Newgrounds.
+NGIO.loadMoreGames();
 
-    // Open the game portal on Newgrounds.
-    NGIO.loadMoreGames();
+// Load your "Author URL" page.
+NGIO.loadAuthorUrl();
 
-    // Load your "Author URL" page.
-    NGIO.loadAuthorUrl();
+// Load a custom referral.
+NGIO.loadReferral(referral_name);
 
-    // Load a custom referral.
-    NGIO.loadReferral(referral_name);
+// Log a custom event.
+NGIO.logEvent(event_name, onEventLogged);
 
-    // Log a custom event.
-    NGIO.logEvent(event_name, onEventLogged);
-
-// ...
 
 // handler function
 function onEventLogged(event_name)
