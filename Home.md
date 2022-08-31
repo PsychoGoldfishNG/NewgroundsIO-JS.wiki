@@ -204,3 +204,147 @@ function onSaveDataLoaded(data)
     // If you used JSON.serialize when saving an object, use JSON.parse now!
 }
 ```
+
+# Using Medals #
+
+To unlock a medal:
+
+```js
+NGIO.UnlockMedal(medal_id, onMedalUnlocked);
+
+// handler function
+function onmedalUnlocked(medal)
+{
+    /**
+     * Show a medal popup.  You can get medal information like so:
+     *   medal.id
+     *   medal.name
+     *   medal.description
+     *   medal.value
+     *   medal.icon  (note, these are usually .webp files, and may not work in all frameworks)
+     */
+}
+```
+
+**Note:** if you don't need to verify that the medal was unlocked on the server, you can skip adding onMedalUnlocked to the unlock parameters.
+**Also Note:** Because Newgrounds uses .webp file, it is recommended that you add any medal icons you want to display directly in your game.
+
+To check if a medal is already unlocked:
+
+```js
+if (NGIO.getMedal(medal_id).unlocked) {
+    // already unlocked
+}
+```
+
+Want to see the user's overall medal score?
+
+```js
+console.log("The user's total medal score is: "+NGIO.medalScore);
+```
+
+# Using Scoreboards #
+
+To post a score:
+
+```js
+// post a score
+NGIO.postScore(scoreboard_id, score_value, onScorePosted);
+
+// post a score with a tag
+NGIO.postScore(scoreboard_id, score_value, tag, onScorePosted);
+
+// handler
+function onScorePosted(board, score)
+{
+    /**
+     * The score is now saved on the server!
+     *
+     * If you need to refer to the board id use:
+     *  board.id
+     *
+     * If you need to refer to the score value, use:
+     *   score.value
+     */
+}
+```
+**Note:** if you don't need to verify that the score was posted skip adding OnScorePosted to the PostScore parameters.  
+
+To load a list of scores:
+
+```js
+// get the top 10 scores for today
+var options = {
+    period: NGIO.PERIOD_TODAY
+};
+NGIO.getScores(board_id, options, onScoresLoaded);
+
+```js
+// get the top 10 scores for today, by tag
+var options = {
+    period: NGIO.PERIOD_TODAY,
+    tag: "some-tag-string"
+};
+NGIO.getScores(board_id, options, onScoresLoaded);
+
+// get the top 10 all-time social scores (only includes user and their friends)
+var options = {
+    period: NGIO.PERIOD_ALL_TIME,
+    social: true
+};
+NGIO.getScores(board_id, options, onScoresLoaded);
+
+
+// get page 3, using 20 scores per page
+var page = 3;
+var results_per_page = 20;
+var options = {
+    period: NGIO.PERIOD_ALL_TIME,
+    social: true,
+    skip: (page-1) * results_per_page,
+    limit: results_per_page
+};
+NGIO.getScores(board_id, options, onScoresLoaded);
+
+
+// handler
+function onScoresLoaded(board, scores, options)
+{
+    // if you want to show a rank number in your scoreboard UI
+    var rank = 1;
+
+    // to read through the scores:
+    scores.forEach(score => {
+
+        /**
+         * You can now fill in a scoreboard UI object!
+         *
+         * To get the player's name: 
+         *   score.user.name
+         *
+         * To get the scorebard's name and id: 
+         *   board.name
+         *   board.id
+         *
+         * To get their score:
+         *   score.value (raw int value)
+         *   score.formatted_value (formatted string)
+         * 
+         * To get lookup options:
+         *   options.period
+         *   options.tag
+         *   options.social
+         *   options.skip
+         *   options.limit
+         */
+
+        // increment the rank number
+        rank++;
+    }); 
+}
+```
+
+To learn more, check out the API Docs for:
+
+[The NGIO Class](https://github.com/PsychoGoldfishNG/NewgroundsIO-JS/wiki/NGIO)
+[Object Models](https://github.com/PsychoGoldfishNG/NewgroundsIO-JS/wiki/NewgroundsIO.objects)
