@@ -346,5 +346,5 @@ function onScoresLoaded(board, scores, options)
 
 To learn more, check out the API Docs for:
 
-[The NGIO Class](https://github.com/PsychoGoldfishNG/NewgroundsIO-JS/wiki/NGIO)
-[Object Models](https://github.com/PsychoGoldfishNG/NewgroundsIO-JS/wiki/NewgroundsIO.objects)
+ * [The NGIO Class](https://github.com/PsychoGoldfishNG/NewgroundsIO-JS/wiki/NGIO)
+ * [Object Models](https://github.com/PsychoGoldfishNG/NewgroundsIO-JS/wiki/NewgroundsIO.objects)
