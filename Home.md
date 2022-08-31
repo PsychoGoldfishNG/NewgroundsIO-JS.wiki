@@ -146,3 +146,61 @@ function onEventLogged(event_name)
 **Note:** If you don't need to verify that an event was successfully logged, you can leave onEventLogged out of the logEvent parameters.
 
 **Also Note:** New views are automatically logged if you set autoLogNewView to true in your init() options, so you can skip calling App.logView.
+
+# Using Cloud Saves #
+
+To save your data:
+
+```js
+// Note: the 2nd parameter has to be a string. Try using JSON.serialize!
+NGIO.SetSaveSlotData(slot_number, serialized_data_string, onSaveComplete);
+
+// callback
+function onSaveComplete(slot) {
+    console.log("Slot "+slot.id+" was updated at "+slot.getDate());
+}
+```
+
+If you want to warn the user about overwriting existing data, do something like:
+
+```js
+if (!NGIO.getSaveSlot(slot_number).hasData) {
+    // Warn the player they will lose existing save data!
+}
+```
+
+To load your saved data:
+
+```js
+// load the data
+NGIO.getSaveSlotData(slot_number, onSaveDataLoaded);
+
+// handler function
+function onSaveDataLoaded(data)
+{
+    // Do whatever it is you need to do with the loaded data.
+    // If you used JSON.serialize when saving an object, use JSON.parse now!
+}
+```
+
+To only load saved data if it exists:
+
+```js
+// get the preloaded slot instance
+var slot = NGIO.getSaveSlot(slot_number);
+
+// see if it has any saved data
+if (slot.hasData) {
+    // It sure does! You can even see when it was last updated via: slot.getDate()
+
+    // The slot instance has a method for loading as well, if you don't want to use the NGIO wrapper:
+    slot.getData(onSaveDataLoaded);
+}
+
+// handler function
+function onSaveDataLoaded(data)
+{
+    // Do whatever it is you need to do with the loaded data.
+    // If you used JSON.serialize when saving an object, use JSON.parse now!
+}
+```
