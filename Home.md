@@ -1,1 +1,107 @@
-Welcome to the NewgroundsIO-JS wiki!
+The simplest way to use this library is through the static [NGIO](https://github.com/PsychoGoldfishNG/NewgroundsIO-Unity/wiki/NGIO) class. This class acts as a wrapper for all the major features of [Newgrounds.io](https://www.newgrounds.io/).
+
+# Initializing #
+You will need to initialize the *NGIO* class before making any calls to the server.
+
+```js
+// Set up the options for NGIO.
+var options = {
+
+    // This should match the version number in your Newgrounds App Settings page
+    version: "1.0.0",
+
+    // If you aren't using any of these features, set them to false, or delete the line
+    checkHostLicense: true,
+    autoLogNewView: true,
+    preloadMedals: true,
+    preloadScoreBoards: true,
+    preloadSaveSlots: true
+};
+
+// initialize the API, using the App ID and AES key from your Newgrounds project
+NGIO.Init(appID, aesKey, options);
+```
+
+# User sessions #
+
+Any feature that loads or posts to a user account will require a valid user session. 
+If your game is hosted on Newgrounds, a session ID is always passed to your game via the hosted URI.  
+In all other cases you will have to pull a session ID from the Newgrounds.io API, and save them if you the user wants you to remember their login.  
+
+The *NGIO* class has built-in methods for acquiring and verifying session ids, but you will need to check the status of any sessions to know what to do with them.  
+
+The simplest way is to use the *getConnectionStatus* function in your game loop.  
+
+This function can also preload any information (medals, scoreboards and cloud save info), as well as check to see if the current copy of the game is out-of date, or if a hosting site is blocked from hosting your game.  
+
+Here's an example:
+
+```js
+// ... in game loop ...
+
+	// Note: the callback function only fires if there's a change in status
+	NGIO.getConnectionStatus(function(status) {
+		
+		// You could hide any login/preload UI elements here (we'll show what we need later).
+
+		// This is a generic check to see if we're waiting for something...
+		if (NGIO.isWaitingStatus) {
+			// We're either waiting for the server to respond, or the user to sign in on Newgrounds.
+			// Show a "please wait" message and/or a spinner so the player knows something is happening
+		}
+
+		// check the actual connection status
+		switch (status) {
+
+			// we have version and license info
+			case NGIO.STATUS_LOCAL_VERSION_CHECKED:
+
+				if (NGIO.isDeprecated) {
+					// this copy of the game is out of date
+					// (or you forgot to update the version number in your init() call)
+
+					// Show a 'new version available' button that calls
+					// NGIO.loadOfficialUrl();
+				}
+
+				if (!NGIO.legalHost) {
+					// the site hosting this copy has been blocked
+
+					// show the player a message ("This site is illegally hosting this game") , and add a button that calls
+					// NGIO.loadOfficialUrl();
+				}
+
+				break;
+
+			// user needs to log in
+			case NGIO.STATUS_LOGIN_REQUIRED:
+
+				// present the user with a message ("This game uses features that require a Newgrounds account")
+				// along with 2 buttons:
+
+				// A "Log In" button that calls NGIO.openLoginPage();
+				// A "No Thanks: button that calls NGIO.skipLogin();
+
+				break;
+
+			// We are waiting for the user to log in (they should have a login page in a new browser tab)
+			case NGIO.STATUS_WAITING_FOR_USER:
+
+				// It's possible the user may close the login page without signing in.
+				// Show a "Cancel Login" button that calls NGIO.cancelLogin();
+				
+				break;
+
+			// user needs to log in
+			case NGIO.STATUS_READY:
+
+				// Everything should be loaded.
+
+				// If NGIO.hasUser is false, the user opted not to sign in, so you may
+				// need to do some special handling in your game.
+				
+				break;
+		}
+
+	});
+```
