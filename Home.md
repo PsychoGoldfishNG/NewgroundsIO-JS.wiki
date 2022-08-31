@@ -1,7 +1,7 @@
 The simplest way to use this library is through the static [NGIO](https://github.com/PsychoGoldfishNG/NewgroundsIO-Unity/wiki/NGIO) class. This class acts as a wrapper for all the major features of [Newgrounds.io](https://www.newgrounds.io/).
 
 # Initializing #
-You will need to initialize the *NGIO* class before making any calls to the server.
+You will need to initialize the **NGIO** class before making any calls to the server.
 
 ```js
 // Set up the options for NGIO.
@@ -28,9 +28,9 @@ Any feature that loads or posts to a user account will require a valid user sess
 If your game is hosted on Newgrounds, a session ID is always passed to your game via the hosted URI.  
 In all other cases you will have to pull a session ID from the Newgrounds.io API, and save them if you the user wants you to remember their login.  
 
-The *NGIO* class has built-in methods for acquiring and verifying session ids, but you will need to check the status of any sessions to know what to do with them.  
+The **NGIO** class has built-in methods for acquiring and verifying session ids, but you will need to check the status of any sessions to know what to do with them.  
 
-The simplest way is to use the *getConnectionStatus* function in your game loop.  
+The simplest way is to use the **getConnectionStatus** function in your game loop.  
 
 This function can also preload any information (medals, scoreboards and cloud save info), as well as check to see if the current copy of the game is out-of date, or if a hosting site is blocked from hosting your game.  
 
@@ -106,15 +106,12 @@ Here's an example:
     });
 ```
 
-*Note:* If the user isn't logged in, and you want to skip any API calls during gameplay, you can simply check if NGIO.hasUser is true or false.  
+**Note:** If the user isn't logged in, and you want to skip any API calls during gameplay, you can simply check if NGIO.hasUser is true or false.  
 
 Sessions will expire if too much time passes without calling the API. To avoid this, put the following call in your game loop:  
 
 ```js
-/**
- * This will ping the server if there has been no activity for 30 seconds
- * and renew the session's expire time.
- */
+// This will ping the server if there has been no activity for 30 seconds and renew the session's expire time.
 NGIO.keepSessionAlive();
 ```
 
@@ -146,6 +143,6 @@ function onEventLogged(event_name)
 }
 ```
 
-*Note:* If you don't need to verify that an event was successfully logged, you can leave onEventLogged out of the logEvent parameters.
+**Note:** If you don't need to verify that an event was successfully logged, you can leave onEventLogged out of the logEvent parameters.
 
-*Also Note:* New views are automatically logged if you set autoLogNewView to true in your init() options, so you can skip calling App.logView.
+**Also Note:** New views are automatically logged if you set autoLogNewView to true in your init() options, so you can skip calling App.logView.
