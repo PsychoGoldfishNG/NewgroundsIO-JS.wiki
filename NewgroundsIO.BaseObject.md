@@ -6,17 +6,11 @@ The base object all models will use
 **Kind**: global class  
 
 * [BaseObject](#BaseObject)
-    * [new BaseObject()](#new_BaseObject_new)
     * [.type](#BaseObject+type) : <code>string</code>
     * [.isValid()](#BaseObject+isValid) ⇒ <code>boolean</code>
     * [.setCore(core)](#BaseObject+setCore)
     * [.toJSON()](#BaseObject+toJSON) ⇒ <code>object</code>
     * [.toSecureJSON()](#BaseObject+toSecureJSON) ⇒ <code>string</code>
-
-<a name="new_BaseObject_new"></a>
-
-### new BaseObject()
-Creates a new BaseObject
 
 <a name="BaseObject+type"></a>
 

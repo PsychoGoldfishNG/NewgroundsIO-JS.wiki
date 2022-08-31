@@ -22,7 +22,7 @@ Class for communicating with the Newgrounds.io API
 
 * [Core](#Core)
     * [new Core(appID, aesKey)](#new_Core_new)
-    * [.GATEWAY_URI](#Core+GATEWAY_URI)
+    * [.GATEWAY_URI](#Core+GATEWAY_URI) : <code>string</code>
     * [.debug](#Core+debug) : <code>boolean</code>
     * [.appID](#Core+appID) : <code>string</code>
     * [.componentQueue](#Core+componentQueue) : <code>array</code>
@@ -52,7 +52,7 @@ Create a Core.
 
 <a name="Core+GATEWAY_URI"></a>
 
-### core.GATEWAY\_URI
+### core.GATEWAY\_URI : <code>string</code>
 The URI to v3 of the Newgrounds.io gateway.
 
 **Kind**: instance property of [<code>Core</code>](#Core)  
