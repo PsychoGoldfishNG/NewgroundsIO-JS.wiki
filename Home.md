@@ -105,3 +105,50 @@ Here's an example:
 
 	});
 ```
+
+*Note:* If the user isn't logged in, and you want to skip any API calls during gameplay, you can simply check if NGIO.hasUser is true or false.  
+
+Sessions will expire if too much time passes without calling the API. To avoid this, put the following call in your game loop:  
+
+```js
+/**
+ * This will ping the server if there has been no activity for 30 seconds
+ * and renew the session's expire time.
+ */
+NGIO.keepSessionAlive();
+```
+
+# Events and Referrals #
+
+If you set up any events and/or referrals in your project, use them like so: 
+
+```js
+// In your game code...
+
+    // Open Newgrounds.
+    NGIO.loadNewgrounds();
+
+    // Open the game portal on Newgrounds.
+    NGIO.loadMoreGames();
+
+    // Load your "Author URL" page.
+    NGIO.loadAuthorUrl();
+
+    // Load a custom referral.
+    NGIO.loadReferral(referral_name);
+
+    // Log a custom event.
+    NGIO.logEvent(event_name, onEventLogged);
+
+// ...
+
+// handler function
+function onEventLogged(event_name)
+{
+    console.log("We logged the "+event_name+" event!");
+}
+```
+
+*Note:* If you don't need to verify that an event was successfully logged, you can leave onEventLogged out of the logEvent parameters.
+
+*Also Note:* New views are automatically logged if you set autoLogNewView to true in your init() options, so you can skip calling App.logView.
