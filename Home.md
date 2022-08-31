@@ -1,4 +1,4 @@
-The simplest way to use this library is through the static [NGIO](https://github.com/PsychoGoldfishNG/NewgroundsIO-Unity/wiki/NGIO) class. This class acts as a wrapper for all the major features of [Newgrounds.io](https://www.newgrounds.io/).
+The simplest way to use this library is through the static [NGIO](https://github.com/PsychoGoldfishNG/NewgroundsIO-JS/wiki/NGIO) class. This class acts as a wrapper for all the major features of [Newgrounds.io](https://www.newgrounds.io/).
 
 # Initializing #
 You will need to initialize the **NGIO** class before making any calls to the server.
