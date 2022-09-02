@@ -343,8 +343,49 @@ function onScoresLoaded(board, scores, options)
     }); 
 }
 ```
+# Advanced Use #
+
+The NGIO wrapper is intended to represent a single app.  However, many components can be used to load data from other apps, so you'll need to call them manually through the Core object.
+
+To load medals from another app:
+
+```js
+var component = new NewgroundsIO.components.Medal.getList({
+    app_id: SOME_OTHER_APP_ID // in "12345:UvWXyZ" format
+});
+
+NGIO.ngioCore.executeComponent(component, onExternalMedalsLoaded);
+
+// serverResponse will be a NewgroundsIO.objects.Response instance
+function onExternalMedalsLoaded(serverResponse)
+{
+    if (serverResponse.success) {
+        // result will be an instance of NewgroundsIO.results.Medal.getList
+        var result = serverResponse.result;
+
+        result.medals.forEach(medal => {
+            // medal is an instance of NewgroundsIO.objects.Medal
+            
+            /**
+             * You can get medal information like so:
+             *   medal.id
+             *   medal.name
+             *   medal.description
+             *   medal.value
+             *   medal.icon  (note, these are usually .webp files, and may not work in all frameworks)
+             */
+        });
+    } else {
+        console.error(serverResponse.error.message);
+    }
+}
+```
+
+**Note:** The other app has to grant access to your app from their App Settings page on Newgrounds.
 
 To learn more, check out the API Docs for:
 
  * [The NGIO Class](https://github.com/PsychoGoldfishNG/NewgroundsIO-JS/wiki/NGIO)
  * [Object Models](https://github.com/PsychoGoldfishNG/NewgroundsIO-JS/wiki/NewgroundsIO.objects)
+ * [Component Models](https://github.com/PsychoGoldfishNG/NewgroundsIO-JS/wiki/NewgroundsIO.components)
+ * [Result Models](https://github.com/PsychoGoldfishNG/NewgroundsIO-JS/wiki/NewgroundsIO.results)
