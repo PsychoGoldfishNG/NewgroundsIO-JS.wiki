@@ -88,7 +88,7 @@ NGIO singleton wrapper for NewgroundsIO Library.
     * [.isReady](#NGIO.isReady) : <code>boolean</code>
     * [.version](#NGIO.version) : <code>string</code>
     * [.debugMode](#NGIO.debugMode) : <code>boolean</code>
-    * [.init(appID, aesKey, options)](#NGIO.init)
+    * [.init(appID, aesKey, [options])](#NGIO.init)
     * [.skipLogin()](#NGIO.skipLogin)
     * [.openLoginPage()](#NGIO.openLoginPage)
     * [.cancelLogin()](#NGIO.cancelLogin)
@@ -99,18 +99,18 @@ NGIO singleton wrapper for NewgroundsIO Library.
     * [.loadNewgrounds()](#NGIO.loadNewgrounds)
     * [.loadReferral(referralName)](#NGIO.loadReferral)
     * [.getMedal(medalID)](#NGIO.getMedal)
-    * [.unlockMedal(medalID, callback, thisArg)](#NGIO.unlockMedal)
+    * [.unlockMedal(medalID, [callback], [thisArg])](#NGIO.unlockMedal)
     * [.getScoreBoard(scoreBoardID)](#NGIO.getScoreBoard)
-    * [.postScore(boardID, value, tag, callback, thisArg)](#NGIO.postScore)
-    * [.getScores(boardID, options, callback, thisArg)](#NGIO.getScores)
+    * [.postScore(boardID, value, [tag], [callback], [thisArg])](#NGIO.postScore)
+    * [.getScores(boardID, [options], [callback], [thisArg])](#NGIO.getScores)
     * [.getSaveSlot(saveSlotID)](#NGIO.getSaveSlot)
     * [.getTotalSaveSlots()](#NGIO.getTotalSaveSlots)
-    * [.getSaveSlotData(slotID, callback, thisArg)](#NGIO.getSaveSlotData)
-    * [.setSaveSlotData(slotID, data, callback, thisArg)](#NGIO.setSaveSlotData)
-    * [.logEvent(eventName, callback, thisArg)](#NGIO.logEvent)
-    * [.getDateTime(callback, thisArg)](#NGIO.getDateTime)
+    * [.getSaveSlotData(slotID, [callback], [thisArg])](#NGIO.getSaveSlotData)
+    * [.setSaveSlotData(slotID, data, [callback], [thisArg])](#NGIO.setSaveSlotData)
+    * [.logEvent(eventName, [callback], [thisArg])](#NGIO.logEvent)
+    * [.getDateTime([callback], [thisArg])](#NGIO.getDateTime)
     * [.keepSessionAlive()](#NGIO.keepSessionAlive)
-    * [.getConnectionStatus(callback, thisArg)](#NGIO.getConnectionStatus)
+    * [.getConnectionStatus([callback], [thisArg])](#NGIO.getConnectionStatus)
 
 <a name="NGIO.STATUS_INITIALIZED"></a>
 
@@ -388,7 +388,7 @@ Will be tue if using debugMode via Init()
 **Kind**: static property of [<code>NGIO</code>](#NGIO)  
 <a name="NGIO.init"></a>
 
-### NGIO.init(appID, aesKey, options)
+### NGIO.init(appID, aesKey, [options])
 Initializes the NGIO wrapper. You must call this BEFORE using any other methods!
 
 **Kind**: static method of [<code>NGIO</code>](#NGIO)  
@@ -397,14 +397,14 @@ Initializes the NGIO wrapper. You must call this BEFORE using any other methods!
 | --- | --- | --- |
 | appID | <code>string</code> | The App ID from your Newgrounds Project's "API Tools" page. |
 | aesKey | <code>string</code> | The AES-128 encryption key from your Newgrounds Project's "API Tools" page. |
-| options | <code>object</code> | An object of options to set up the API wrapper. |
-| options.debugMode | <code>boolean</code> | Set to true to run in debug mode. |
-| options.version | <code>string</code> | A string in "X.X.X" format indicating the current version of this game. |
-| options.checkHostLicense | <code>boolean</code> | Set to true to check if the site hosting your game has been blocked. |
-| options.preloadMedals | <code>boolean</code> | Set to true to preload medals (will show if the player has any unlocked, and get their current medal score). |
-| options.preloadeScoreBoards | <code>boolean</code> | Set to true to preload Score Board information. |
-| options.preloadeSaveSlots | <code>boolean</code> | Set to true to preload Save Slot information. |
-| options.autoLogNewView | <code>boolean</code> | Set to true to automatcally log a new view to your stats. |
+| [options] | <code>object</code> | An object of options to set up the API wrapper. |
+| [options.version] | <code>string</code> | A string in "X.X.X" format indicating the current version of this game. |
+| [options.checkHostLicense] | <code>boolean</code> | Set to true to check if the site hosting your game has been blocked. |
+| [options.preloadMedals] | <code>boolean</code> | Set to true to preload medals (will show if the player has any unlocked, and get their current medal score). |
+| [options.preloadeScoreBoards] | <code>boolean</code> | Set to true to preload Score Board information. |
+| [options.preloadeSaveSlots] | <code>boolean</code> | Set to true to preload Save Slot information. |
+| [options.autoLogNewView] | <code>boolean</code> | Set to true to automatcally log a new view to your stats. |
+| [options.debugMode] | <code>boolean</code> | Set to true to run in debug mode. |
 
 <a name="NGIO.skipLogin"></a>
 
@@ -478,7 +478,7 @@ Gets a preloaded Medal object.
 
 <a name="NGIO.unlockMedal"></a>
 
-### NGIO.unlockMedal(medalID, callback, thisArg)
+### NGIO.unlockMedal(medalID, [callback], [thisArg])
 Attempts to unlock a medal and returns the medal to an optional callback function when complete.
 
 **Kind**: static method of [<code>NGIO</code>](#NGIO)  
@@ -486,8 +486,8 @@ Attempts to unlock a medal and returns the medal to an optional callback functio
 | Param | Type | Description |
 | --- | --- | --- |
 | medalID | <code>number</code> | The id of the medal you are unlocking. |
-| callback | [<code>unlockMedalCallback</code>](#unlockMedalCallback) | A function to run when the medal has unlocked. |
-| thisArg | <code>object</code> | An optional object to use as 'this' in your callback function. |
+| [callback] | [<code>unlockMedalCallback</code>](#unlockMedalCallback) | A function to run when the medal has unlocked. |
+| [thisArg] | <code>object</code> | An optional object to use as 'this' in your callback function. |
 
 <a name="NGIO.getScoreBoard"></a>
 
@@ -502,7 +502,7 @@ Gets a preloaded ScoreBoard object.
 
 <a name="NGIO.postScore"></a>
 
-### NGIO.postScore(boardID, value, tag, callback, thisArg)
+### NGIO.postScore(boardID, value, [tag], [callback], [thisArg])
 Posts a score and returns the score and scoreboard to an optional callback function when complete.
 
 **Kind**: static method of [<code>NGIO</code>](#NGIO)  
@@ -511,28 +511,29 @@ Posts a score and returns the score and scoreboard to an optional callback funct
 | --- | --- | --- |
 | boardID | <code>number</code> | The id of the scoreboard you are posting to. |
 | value | <code>number</code> | The integer value of your score. |
-| tag | <code>string</code> | An optional tag to attach to the score (use null for no tag). |
-| callback | [<code>postScoreCallback</code>](#postScoreCallback) | A function to run when the score has posted. |
-| thisArg | <code>object</code> | An optional object to use as 'this' in your callback function. |
+| [tag] | <code>string</code> | An optional tag to attach to the score (use null for no tag). |
+| [callback] | [<code>postScoreCallback</code>](#postScoreCallback) | A function to run when the score has posted. |
+| [thisArg] | <code>object</code> | An optional object to use as 'this' in your callback function. |
 
 <a name="NGIO.getScores"></a>
 
-### NGIO.getScores(boardID, options, callback, thisArg)
+### NGIO.getScores(boardID, [options], [callback], [thisArg])
 Gets the best scores for a board and returns the board, score list, period, tag and social bool to an optional callback.
 
 **Kind**: static method of [<code>NGIO</code>](#NGIO)  
 
-| Param | Type | Description |
-| --- | --- | --- |
-| boardID | <code>number</code> | The id of the scoreboard you loading from. |
-| options | <code>object</code> | Any lookup options you want to use. |
-| options.period | <code>string</code> | The time period to get scores from. Will match one of the PERIOD_XXXX constants. |
-| options.tag | <code>string</code> | An optional tag to filter results by (use null for no tag). |
-| options.social | <code>boolean</code> | Set to true to only get scores from the user's friends. |
-| options.skip | <code>Number</code> | The number of scores to skip. |
-| options.limit | <code>Number</code> | The total number of scores to load. |
-| callback | [<code>getScoresCallback</code>](#getScoresCallback) | A function to run when the scores have been loaded. |
-| thisArg | <code>object</code> | An optional object to use as 'this' in your callback function. |
+| Param | Type | Default | Description |
+| --- | --- | --- | --- |
+| boardID | <code>number</code> |  | The id of the scoreboard you loading from. |
+| [options] | <code>object</code> |  | Any optional lookup options you want to use. |
+| [options.period] | <code>string</code> | <code>&quot;NGIO.PERIOD_TODAY&quot;</code> | The time period to get scores from. Will match one of the PERIOD_XXXX constants. |
+| [options.tag] | <code>string</code> | <code>&quot;\&quot;\&quot;&quot;</code> | An optional tag to filter results by (use null for no tag). |
+| [options.social] | <code>boolean</code> | <code>false</code> | Set to true to only get scores from the user's friends. |
+| [options.skip] | <code>Number</code> | <code>0</code> | The number of scores to skip. |
+| [options.limit] | <code>Number</code> | <code>10</code> | The total number of scores to load. |
+| [options.app_id] | <code>Number</code> |  | The App ID of another game to load scores from. |
+| [callback] | [<code>getScoresCallback</code>](#getScoresCallback) |  | A function to run when the scores have been loaded. |
+| [thisArg] | <code>object</code> |  | An optional object to use as 'this' in your callback function. |
 
 <a name="NGIO.getSaveSlot"></a>
 
@@ -553,7 +554,7 @@ Gets the number of non-empty save slots.
 **Kind**: static method of [<code>NGIO</code>](#NGIO)  
 <a name="NGIO.getSaveSlotData"></a>
 
-### NGIO.getSaveSlotData(slotID, callback, thisArg)
+### NGIO.getSaveSlotData(slotID, [callback], [thisArg])
 Loads the actual save file from a save slot, and passes the string result to a callback function.
 
 **Kind**: static method of [<code>NGIO</code>](#NGIO)  
@@ -561,12 +562,12 @@ Loads the actual save file from a save slot, and passes the string result to a c
 | Param | Type | Description |
 | --- | --- | --- |
 | slotID | <code>number</code> | The slot number to load from |
-| callback | [<code>getSaveSlotDataCallback</code>](#getSaveSlotDataCallback) | A function to run when the file has been loaded |
-| thisArg | <code>object</code> | An optional object to use as 'this' in your callback function. |
+| [callback] | [<code>getSaveSlotDataCallback</code>](#getSaveSlotDataCallback) | A function to run when the file has been loaded |
+| [thisArg] | <code>object</code> | An optional object to use as 'this' in your callback function. |
 
 <a name="NGIO.setSaveSlotData"></a>
 
-### NGIO.setSaveSlotData(slotID, data, callback, thisArg)
+### NGIO.setSaveSlotData(slotID, data, [callback], [thisArg])
 Loads the actual save file from a save slot and returns the save slot to an optional callback function when complete.
 
 **Kind**: static method of [<code>NGIO</code>](#NGIO)  
@@ -575,12 +576,12 @@ Loads the actual save file from a save slot and returns the save slot to an opti
 | --- | --- | --- |
 | slotID | <code>number</code> | The slot number to save to. |
 | data | <code>string</code> | The (serialized) data you want to save. |
-| callback | [<code>setSaveSlotDataCallback</code>](#setSaveSlotDataCallback) | An optional function to run when the file finished saving. |
-| thisArg | <code>object</code> | An optional object to use as 'this' in your callback function. |
+| [callback] | [<code>setSaveSlotDataCallback</code>](#setSaveSlotDataCallback) | An optional function to run when the file finished saving. |
+| [thisArg] | <code>object</code> | An optional object to use as 'this' in your callback function. |
 
 <a name="NGIO.logEvent"></a>
 
-### NGIO.logEvent(eventName, callback, thisArg)
+### NGIO.logEvent(eventName, [callback], [thisArg])
 Logs a custom event and returns the eventName to an optional callback function when complete.
 
 **Kind**: static method of [<code>NGIO</code>](#NGIO)  
@@ -588,20 +589,20 @@ Logs a custom event and returns the eventName to an optional callback function w
 | Param | Type | Description |
 | --- | --- | --- |
 | eventName | <code>string</code> | The name of the event to log. |
-| callback | [<code>logEventCallback</code>](#logEventCallback) | A function to run when the event has logged. |
-| thisArg | <code>object</code> | An optional object to use as 'this' in your callback function. |
+| [callback] | [<code>logEventCallback</code>](#logEventCallback) | A function to run when the event has logged. |
+| [thisArg] | <code>object</code> | An optional object to use as 'this' in your callback function. |
 
 <a name="NGIO.getDateTime"></a>
 
-### NGIO.getDateTime(callback, thisArg)
+### NGIO.getDateTime([callback], [thisArg])
 Loads the current DateTime from the server and returns it to an optional callback function.
 
 **Kind**: static method of [<code>NGIO</code>](#NGIO)  
 
 | Param | Type | Description |
 | --- | --- | --- |
-| callback | [<code>getDateTimeCallback</code>](#getDateTimeCallback) | A function to run when the datetime has loaded. |
-| thisArg | <code>object</code> | An optional object to use as 'this' in your callback function. |
+| [callback] | [<code>getDateTimeCallback</code>](#getDateTimeCallback) | A function to run when the datetime has loaded. |
+| [thisArg] | <code>object</code> | An optional object to use as 'this' in your callback function. |
 
 <a name="NGIO.keepSessionAlive"></a>
 
@@ -612,7 +613,7 @@ This will only hit the server once every 30 seconds, no matter how often you cal
 **Kind**: static method of [<code>NGIO</code>](#NGIO)  
 <a name="NGIO.getConnectionStatus"></a>
 
-### NGIO.getConnectionStatus(callback, thisArg)
+### NGIO.getConnectionStatus([callback], [thisArg])
 Intended to be called from your game loop, this does an entire process of things based on your Init() options:
  * Checks if the hosting site has a legal copy of this game
  * Checks for a newer version of the game
@@ -627,8 +628,8 @@ Whenever a new operation begins or ends, the current state will be passed to you
 
 | Param | Type | Description |
 | --- | --- | --- |
-| callback | [<code>getConnectionStatusCallback</code>](#getConnectionStatusCallback) | A function to be called when there's a change of status. Will match one of the STATUS_XXXX constants. |
-| thisArg | <code>object</code> | An optional object to use as 'this' in your callback function. |
+| [callback] | [<code>getConnectionStatusCallback</code>](#getConnectionStatusCallback) | A function to be called when there's a change of status. Will match one of the STATUS_XXXX constants. |
+| [thisArg] | <code>object</code> | An optional object to use as 'this' in your callback function. |
 
 <a name="unlockMedalCallback"></a>
 
