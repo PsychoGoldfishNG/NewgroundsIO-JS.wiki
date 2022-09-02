@@ -350,34 +350,201 @@ The NGIO wrapper is intended to represent a single app.  However, many component
 To load medals from another app:
 
 ```js
+// create the component, and pass in an external App ID
 var component = new NewgroundsIO.components.Medal.getList({
     app_id: SOME_OTHER_APP_ID // in "12345:UvWXyZ" format
 });
 
+// execute the component on the server
 NGIO.ngioCore.executeComponent(component, onExternalMedalsLoaded);
 
 // serverResponse will be a NewgroundsIO.objects.Response instance
 function onExternalMedalsLoaded(serverResponse)
 {
     if (serverResponse.success) {
+
         // result will be an instance of NewgroundsIO.results.Medal.getList
         var result = serverResponse.result;
 
-        result.medals.forEach(medal => {
-            // medal is an instance of NewgroundsIO.objects.Medal
+        if (result.success) {
+
+            result.medals.forEach(medal => {
+                // medal is an instance of NewgroundsIO.objects.Medal
             
-            /**
-             * You can get medal information like so:
-             *   medal.id
-             *   medal.name
-             *   medal.description
-             *   medal.value
-             *   medal.icon  (note, these are usually .webp files, and may not work in all frameworks)
-             */
-        });
+                /**
+                 * You can get medal information like so:
+                 *   medal.id
+                 *   medal.name
+                 *   medal.description
+                 *   medal.value
+                 *   medal.icon  (note, these are usually .webp files, and may not work in all frameworks)
+                 */
+            });
+
+            // You can get the app id that was used with result.app_id
+
+        } else {
+            // the component failed
+            console.error(result.error.message);
+        }
+
     } else {
+
+        // something went wrong
         console.error(serverResponse.error.message);
     }
+}
+```
+
+To load high scores from another app:
+
+```js
+// create the component, and pass in an external App ID
+var component = new NewgroundsIO.components.ScoreBoard.getSores({
+    app_id: SOME_OTHER_APP_ID, // in "12345:UvWXyZ" format
+    
+    // all the usual score options can be added here...
+    period: NGIO.PERIOD_ALL_TIME,
+    social: false
+});
+
+// execute the component on the server
+NGIO.ngioCore.executeComponent(component, onExternalScoresLoaded);
+
+// serverResponse will be a NewgroundsIO.objects.Response instance
+function onExternalScoresLoaded(serverResponse)
+{
+    if (serverResponse.success) {
+
+        // result will be an instance of NewgroundsIO.results.ScoreBoard.getSores
+        var result = serverResponse.result;
+
+        if (result.success) {
+            result.scores.forEach(score => {
+                // score is an instance of NewgroundsIO.objects.ScoreBoard
+                
+                /**
+                 * You can get score information like so:
+                 *   score.formatted_value
+                 *   score.value
+                 *   score.tag
+                 *   score.user
+                 *     score.user.id
+                 *     score.user.name
+                 *     score.user.supporter
+                 *     score.user.icons // (note, these are usually .webp files, and may not work in all frameworks)
+                 *       score.user.icons.large  
+                 *       score.user.icons.medium
+                 *       score.user.icons.small
+                 */
+            });
+    
+            /**
+             * You can get additional information like so:
+             *   result.app_id
+             *   result.scoreboard
+             *     result.scoreboard.id
+             *     result.scoreboard.name
+             *   result.period
+             *   result.social
+             */
+
+        } else {
+            // the component failed
+            console.error(result.error.message);
+        }
+
+    } else {
+
+        // something went wrong
+        console.error(serverResponse.error.message);
+    }
+}
+```
+
+To use save slots from another app:
+
+```js
+// we'll fill this in when we execute our component
+var externalSaveSlots = {};
+
+// function to get slots by slot numer
+function getExternalSaveSlot(app_id, slot_id)
+{
+    if (typeof(externalSaveSlots[app_id]) === 'undefined') return null;
+
+    for(var i=0; i<externalSaveSlots.length; i++) {
+        if (externalSaveSlots[i].id === slot_id) return externalSaveSlots[i];
+    }
+    return null;
+}
+
+// function to load save data from a slot
+function loadExternalSaveData(app_id, slot_id, callback)
+{
+    // slot is a NewgroundsIO.objects.SaveSlot instance
+    var slot = getExternalSaveSlot(app_id, slot_id);
+
+    // if the slots aren't loaded yet, or the slot has no save data, pass null to the callback
+    if (!slot || !slot.hasData) {
+        callback(null, app_id, null);
+
+    // load the slot data and pass it to the callback
+    } else {
+        slot.getData(function(data) {
+            callback(data, app_id, slot);
+        });
+
+    }
+}
+
+// create the component, and pass in an external App ID
+var component = new NewgroundsIO.components.CloudSave.loadSlots({
+    app_id: SOME_OTHER_APP_ID, // in "12345:UvWXyZ" format
+});
+
+// execute the component on the server
+NGIO.ngioCore.executeComponent(component, onExternalSaveSlotsLoaded);
+
+// serverResponse will be a NewgroundsIO.objects.Response instance
+function onExternalSaveSlotsLoaded(serverResponse)
+{
+    if (serverResponse.success) {
+
+        // result will be an instance of NewgroundsIO.results.CloudSave.loadSlots
+        var result = serverResponse.result;
+
+        if (result.success) {
+
+            // store the save slot
+            externalSaveSlots[result.app_id] = result.slots;
+
+            // You can get the app id that was used with result.app_id
+
+        } else {
+            // the component failed
+            console.error(result.error.message);
+        }
+
+    } else {
+
+        // something went wrong
+        console.error(serverResponse.error.message);
+    }
+}
+
+
+// ... when you are ready to load an external slot ...
+
+
+loadExternalSaveData(SOME_OTHER_APP_ID, SLOT_NUMBER, onSaveDataLoaded);
+
+function onSaveDataLoaded(data, app_id, slot)
+{
+    // data is the loaded data, app_id is the app id you used
+    // and slot is a NewgroundsIO.objects.SaveSlot instance
+
+    // do your thing!
 }
 ```
 
