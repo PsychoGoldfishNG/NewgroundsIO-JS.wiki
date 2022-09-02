@@ -531,7 +531,6 @@ Gets the best scores for a board and returns the board, score list, period, tag 
 | [options.skip] | <code>Number</code> | <code>0</code> | The number of scores to skip. |
 | [options.limit] | <code>Number</code> | <code>10</code> | The total number of scores to load. |
 | [options.tag] | <code>string</code> |  | An optional tag to filter results by (use null for no tag). |
-| [options.app_id] | <code>Number</code> |  | The App ID of another game to load scores from. |
 | [callback] | [<code>getScoresCallback</code>](#getScoresCallback) |  | A function to run when the scores have been loaded. |
 | [thisArg] | <code>object</code> |  | An optional object to use as 'this' in your callback function. |
 
