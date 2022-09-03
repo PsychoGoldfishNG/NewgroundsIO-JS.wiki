@@ -352,7 +352,8 @@ To load medals from another app:
 ```js
 // create the component, and pass in an external App ID
 var component = new NewgroundsIO.components.Medal.getList({
-    app_id: SOME_OTHER_APP_ID // in "12345:UvWXyZ" format
+    app_id: SOME_OTHER_APP_ID, // in "12345:UvWXyZ" format
+    id: MEDAL_ID
 });
 
 // execute the component on the server
@@ -402,6 +403,7 @@ To load high scores from another app:
 // create the component, and pass in an external App ID
 var component = new NewgroundsIO.components.ScoreBoard.getSores({
     app_id: SOME_OTHER_APP_ID, // in "12345:UvWXyZ" format
+    id: SCOREBOARD_ID, 
     
     // all the usual score options can be added here...
     period: NGIO.PERIOD_ALL_TIME,
