@@ -19,7 +19,7 @@ var options = {
 };
 
 // initialize the API, using the App ID and AES key from your Newgrounds project
-NGIO.Init(appID, aesKey, options);
+NGIO.init(appID, aesKey, options);
 ```
 
 # User sessions #
